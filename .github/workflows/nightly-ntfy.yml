@@ -1,0 +1,90 @@
+name: Nightly PG Prep ntfy Reminder
+
+on:
+  schedule:
+    # 15:30 UTC = 9:00 PM IST (Asia/Kolkata)
+    - cron: '30 15 * * *'
+  workflow_dispatch: # Lets you send a test anytime from the Actions tab
+
+jobs:
+  send-reminder:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send tonight's soaking reminder via ntfy
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          SITE_URL: ${{ secrets.SITE_URL }}
+        run: |
+          if [ -z "$NTFY_TOPIC" ]; then
+            echo "Missing NTFY_TOPIC repository secret."
+            exit 1
+          fi
+
+          DOW=$(TZ="Asia/Kolkata" date +%u) # 1=Mon ... 7=Sun
+          case "$DOW" in
+            1)
+              TITLE="Soak for Tuesday"
+              MSG=$(printf '%s\n' \
+                "Tonight's prep (for Tuesday):" \
+                "- Soak 30 g raw almonds in drinking water (covered)" \
+                "- Rinse & soak 45 g dry whole green moong dal (~3x water; fridge if warm)" \
+                "- Set out 120 g sweet potato & clean blender jar")
+              ;;
+            2)
+              TITLE="Soak for Wednesday"
+              MSG=$(printf '%s\n' \
+                "Tonight's prep (for Wednesday):" \
+                "- Soak 10 g raw almonds in drinking water (covered)" \
+                "- Optional (with fridge): soak 60 g oats + 150 ml milk overnight" \
+                "- Plan tomorrow's boost (e.g., Wed PG chicken or extra sattu)")
+              ;;
+            3)
+              TITLE="Soak for Thursday"
+              MSG=$(printf '%s\n' \
+                "Tonight's prep (for Thursday):" \
+                "- Soak 15 g raw almonds in drinking water (covered)" \
+                "- Rinse & soak 70 g dry whole green moong dal (~3-4x water; use ~25-30 g dry if measuring 70 g post-soak)")
+              ;;
+            4)
+              TITLE="Soak for Friday"
+              MSG=$(printf '%s\n' \
+                "Tonight's prep (for Friday):" \
+                "- Soak 15 g raw almonds in drinking water (covered)" \
+                "- Check that Fri oat-chana dry mix (35 g oats + 25 g roasted chana) is ready")
+              ;;
+            5)
+              TITLE="Friday Night Reset"
+              MSG=$(printf '%s\n' \
+                "Weekend check:" \
+                "- Wash & dry blender jars" \
+                "- Count remaining eggs, oats, sattu & seeds for Sunday restock" \
+                "- Confirm Sat/Sun fish plan (sardine tins or fresh oily fish outside)")
+              ;;
+            6)
+              TITLE="Sunday Prep Preview"
+              MSG=$(printf '%s\n' \
+                "Saturday night check:" \
+                "- Plan 15-20 min midday sunlight tomorrow (Vit D)" \
+                "- Ready jars for tomorrow's 20-min dry blender batch")
+              ;;
+            7)
+              TITLE="Soak for Monday"
+              MSG=$(printf '%s\n' \
+                "Sunday night prep (for Monday):" \
+                "- Soak 15 g raw almonds in drinking water (covered)" \
+                "- Set out 2 eggs, 25 g pumpkin seeds, 1 banana & clean blender jar" \
+                "- Confirm dry batch is done (flax, sesame, 25 g Mon oats, Fri oat-chana mix)")
+              ;;
+          esac
+
+          CURL_ARGS=(
+            -fsS
+            -H "Title: $TITLE"
+            -H "Priority: default"
+            -H "Tags: crescent_moon,alarm_clock"
+          )
+          if [ -n "$SITE_URL" ]; then
+            CURL_ARGS+=(-H "Click: $SITE_URL")
+          fi
+
+          curl "${CURL_ARGS[@]}" -d "$MSG" "https://ntfy.sh/${NTFY_TOPIC}"
