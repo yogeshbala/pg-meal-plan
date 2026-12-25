@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1F4D3A" />
+  <meta name="description" content="Zero-stove PG weekly meal planner with step-by-step recipes, photos, live 7:30 PM cutoff countdown, kitchen timers, Sunday prep, and grocery checklist." />
+  <title>Zero-Stove PG Meal Plan — Daily Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FBF8F3;
+      --bg-alt: #F3EEE5;
+      --surface: #FFFFFF;
+      --surface-soft: #F7F4EE;
+      --border: #E5DED2;
+      --text: #1B2420;
+      --text-muted: #5C6B63;
+      --primary: #1F4D3A;
+      --primary-hover: #173C2D;
+      --primary-soft: #E3F0EA;
+      --accent: #D97706;
+      --accent-soft: #FEF3C7;
+      --coral: #E11D48;
+      --coral-soft: #FFE4E6;
+      --indigo: #4338CA;
+      --indigo-soft: #E0E7FF;
+      --info: #0369A1;
+      --info-soft: #E0F2FE;
+      --shadow-sm: 0 2px 8px rgba(27,36,32,0.05);
+      --shadow-md: 0 10px 28px rgba(27,36,32,0.08);
+      --radius: 18px;
+      --radius-sm: 12px;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-serif: 'Fraunces', Georgia, serif;
+    }
+    [data-theme="dark"] {
+      --bg: #0E1512;
+      --bg-alt: #141E19;
+      --surface: #18241F;
+      --surface-soft: #1D2B25;
+      --border: #2A3A33;
+      --text: #EDF3EF;
+      --text-muted: #98ABA1;
+      --primary: #4ADE80;
+      --primary-hover: #22C55E;
+      --primary-soft: rgba(74,222,128,0.14);
+      --accent: #FBBF24;
+      --accent-soft: rgba(251,191,36,0.14);
+      --coral: #FB7185;
+      --coral-soft: rgba(251,113,133,0.14);
+      --indigo: #A5B4FC;
+      --indigo-soft: rgba(165,180,252,0.14);
+      --info: #7DD3FC;
+      --info-soft: rgba(125,211,252,0.14);
+      --shadow-sm: 0 2px 10px rgba(0,0,0,0.28);
+      --shadow-md: 0 14px 36px rgba(0,0,0,0.42);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      padding-bottom: 90px;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+    button, input { font-family: inherit; color: inherit; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 18px; }
+
+    /* Header */
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(251,248,243,0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    [data-theme="dark"] .topbar { background: rgba(14,21,18,0.88); }
+    .topbar-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; height: 64px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      font-weight: 800; font-size: 1rem; letter-spacing: -0.02em;
+    }
+    .brand-icon {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, #1F4D3A, #2E7D5B);
+      color: #fff; display: grid; place-items: center; font-size: 1.1rem;
+      box-shadow: var(--shadow-sm);
+    }
+    [data-theme="dark"] .brand-icon { background: linear-gradient(135deg, #22C55E, #15803D); color: #0B1410; }
+    .brand small { display: block; font-weight: 500; font-size: 0.72rem; color: var(--text-muted); }
+    .top-actions { display: flex; align-items: center; gap: 8px; }
+    .icon-btn {
+      border: 1px solid var(--border); background: var(--surface);
+      padding: 8px 12px; border-radius: 10px; font-size: 0.82rem; font-weight: 600;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+      transition: transform 0.12s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+    .icon-btn:hover { border-color: var(--primary); background: var(--surface-soft); }
+    .icon-btn:active { transform: scale(0.97); }
+
+    /* Nav Tabs */
+    .nav-tabs {
+      display: flex; gap: 6px; overflow-x: auto; padding: 10px 0;
+      scrollbar-width: none;
+    }
+    .nav-tabs::-webkit-scrollbar { display: none; }
+    .nav-tab {
+      border: 1px solid transparent; background: transparent;
+      padding: 8px 14px; border-radius: 999px; font-size: 0.84rem; font-weight: 600;
+      color: var(--text-muted); cursor: pointer; white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+    .nav-tab:hover { color: var(--text); background: var(--surface-soft); }
+    .nav-tab.active {
+      background: var(--primary); color: #FFFFFF; border-color: var(--primary);
+    }
+    [data-theme="dark"] .nav-tab.active { color: #09130E; }
+
+    /* Hero Card */
+    .hero {
+      margin: 22px 0 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 24px;
+      align-items: center;
+      overflow: hidden;
+      position: relative;
+    }
+    .hero::before {
+      content: "";
+      position: absolute; top: -60px; right: -60px;
+      width: 240px; height: 240px; border-radius: 50%;
+      background: radial-gradient(circle, var(--primary-soft), transparent 70%);
+      pointer-events: none;
+    }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--primary-soft); color: var(--primary);
+      font-weight: 700; font-size: 0.76rem; padding: 5px 12px;
+      border-radius: 999px; margin-bottom: 12px;
+    }
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.65rem, 3.2vw, 2.3rem);
+      line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 10px;
+    }
+    .hero p { color: var(--text-muted); font-size: 0.94rem; max-width: 56ch; }
+    .rule-pills {
+      display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px;
+    }
+    .pill {
+      font-size: 0.75rem; font-weight: 600; padding: 5px 10px;
+      border-radius: 8px; background: var(--surface-soft);
+      border: 1px solid var(--border); color: var(--text);
+    }
+    .live-box {
+      background: linear-gradient(155deg, #1F4D3A, #153427);
+      color: #F4F9F6;
+      border-radius: 18px;
+      padding: 18px 20px;
+      display: flex; flex-direction: column; gap: 12px;
+      position: relative; z-index: 1;
+      box-shadow: var(--shadow-md);
+    }
+    [data-theme="dark"] .live-box { background: linear-gradient(155deg, #183629, #10241B); border: 1px solid #2A4F3E; }
+    .live-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .live-dot {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+      color: #86EFAC;
+    }
+    .live-dot::before {
+      content: ""; width: 8px; height: 8px; border-radius: 50%; background: #4ADE80;
+      box-shadow: 0 0 0 4px rgba(74,222,128,0.22);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.45; } }
+    .live-status { font-weight: 800; font-size: 1.05rem; line-height: 1.25; }
+    .live-countdown {
+      font-variant-numeric: tabular-nums; font-size: 1.6rem; font-weight: 800;
+      color: #FDE68A; letter-spacing: 0.02em;
+    }
+    .live-sub { font-size: 0.78rem; color: #C5DBD0; }
+    .ring-row {
+      display: flex; align-items: center; gap: 12px;
+      border-top: 1px solid rgba(255,255,255,0.14); padding-top: 12px;
+    }
+    .ring-svg { width: 48px; height: 48px; flex-shrink: 0; }
+    .ring-label strong { display: block; font-size: 0.9rem; }
+    .ring-label span { font-size: 0.76rem; color: #C5DBD0; }
+
+    /* View Panels */
+    .view { display: none; animation: fadeUp 0.22s ease; }
+    .view.active { display: block; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Day Strip */
+    .day-strip {
+      display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px;
+      margin: 14px 0 18px;
+    }
+    .day-btn {
+      border: 1px solid var(--border); background: var(--surface);
+      border-radius: 14px; padding: 10px 6px; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      transition: all 0.18s ease; position: relative;
+    }
+    .day-btn:hover { border-color: var(--primary); transform: translateY(-1px); }
+    .day-btn.active {
+      background: var(--primary); color: #fff; border-color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+    [data-theme="dark"] .day-btn.active { color: #08120D; }
+    .day-btn .d-short { font-weight: 800; font-size: 0.88rem; }
+    .day-btn .d-meta { font-size: 0.68rem; opacity: 0.78; }
+    .day-btn .d-badge {
+      position: absolute; top: 5px; right: 5px; width: 7px; height: 7px;
+      border-radius: 50%; background: var(--accent);
+    }
+    .day-btn.today::after {
+      content: "TODAY"; font-size: 0.56rem; font-weight: 800; letter-spacing: 0.04em;
+      background: var(--accent); color: #1B1203; padding: 1px 5px; border-radius: 4px;
+      margin-top: 2px;
+    }
+
+    /* Day Header + Macro Row */
+    .day-header {
+      display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+      gap: 12px; margin-bottom: 14px;
+    }
+    .day-header h2 {
+      font-family: var(--font-serif); font-size: 1.55rem; letter-spacing: -0.02em;
+    }
+    .day-header p { color: var(--text-muted); font-size: 0.88rem; }
+    .macro-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+      margin-bottom: 16px;
+    }
+    .macro-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 14px; box-shadow: var(--shadow-sm);
+    }
+    .macro-card .m-label { font-size: 0.74rem; color: var(--text-muted); font-weight: 600; }
+    .macro-card .m-val { font-size: 1.35rem; font-weight: 800; margin-top: 3px; letter-spacing: -0.02em; }
+    .macro-card .m-sub { font-size: 0.72rem; color: var(--text-muted); margin-top: 2px; }
+
+    /* Notice Banner & Toggle */
+    .banner {
+      background: var(--accent-soft); border: 1px solid rgba(217,119,6,0.3);
+      border-radius: 14px; padding: 13px 16px; margin-bottom: 16px;
+      font-size: 0.86rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .banner.info { background: var(--info-soft); border-color: rgba(3,105,161,0.28); }
+    .toggle-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--surface); border: 1px solid var(--border);
+      padding: 7px 12px; border-radius: 999px; font-weight: 700; font-size: 0.8rem;
+      cursor: pointer; transition: all 0.15s ease;
+    }
+    .toggle-btn.on { background: var(--primary); color: #fff; border-color: var(--primary); }
+    [data-theme="dark"] .toggle-btn.on { color: #09130E; }
+
+    /* Compact Daily Habits Row */
+    .habits-bar {
+      display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 12px;
+      margin-bottom: 20px;
+    }
+    .habit-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 14px 16px; box-shadow: var(--shadow-sm);
+    }
+    .habit-title {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 0.82rem; font-weight: 700; margin-bottom: 8px;
+    }
+    .glasses { display: flex; flex-wrap: wrap; gap: 5px; }
+    .glass-dot {
+      width: 24px; height: 28px; border-radius: 5px 5px 8px 8px;
+      border: 1.5px solid var(--border); background: var(--surface-soft);
+      cursor: pointer; font-size: 0.65rem; display: grid; place-items: center;
+      transition: all 0.15s ease;
+    }
+    .glass-dot.filled {
+      background: #0EA5E9; border-color: #0284C7; color: #fff;
+    }
+    .habit-check {
+      display: flex; align-items: center; gap: 10px; cursor: pointer;
+      width: 100%; border: none; background: transparent; text-align: left;
+      padding: 2px 0;
+    }
+    .chk-box {
+      width: 24px; height: 24px; border-radius: 7px; flex-shrink: 0;
+      border: 2px solid var(--border); background: var(--surface-soft);
+      display: grid; place-items: center; font-weight: 800; color: transparent;
+      transition: all 0.15s ease;
+    }
+    .chk-box.checked {
+      background: var(--primary); border-color: var(--primary); color: #fff;
+    }
+    [data-theme="dark"] .chk-box.checked { color: #08120D; }
+
+    /* Meal Cards */
+    .meal-list { display: grid; gap: 18px; }
+    .meal-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-sm);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .meal-card.done { border-color: rgba(31,77,58,0.45); }
+    .meal-card.done .meal-title { text-decoration: line-through; opacity: 0.65; }
+    .meal-grid {
+      display: grid; grid-template-columns: 270px 1fr;
+    }
+    .meal-media {
+      position: relative; min-height: 215px; overflow: hidden;
+      background: var(--bg-alt);
+    }
+    .meal-media img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform 0.35s ease;
+    }
+    .meal-card:hover .meal-media img { transform: scale(1.04); }
+    .img-fallback {
+      width: 100%; height: 100%; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 6px;
+      color: rgba(255,255,255,0.95); font-weight: 700; font-size: 0.9rem;
+      text-align: center; padding: 16px;
+    }
+    .img-fallback span.emo { font-size: 3rem; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.2)); }
+    .slot-badge {
+      position: absolute; top: 12px; left: 12px;
+      background: rgba(15,23,20,0.78); color: #fff; backdrop-filter: blur(6px);
+      font-size: 0.72rem; font-weight: 700; padding: 5px 10px; border-radius: 999px;
+    }
+    .sec-thumb {
+      position: absolute; bottom: 10px; right: 10px;
+      width: 56px; height: 56px; border-radius: 50%;
+      object-fit: cover; border: 3px solid rgba(255,255,255,0.95);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.28);
+      background: var(--surface);
+    }
+    .time-badge {
+      position: absolute; bottom: 12px; left: 12px;
+      background: rgba(255,255,255,0.94); color: #1B2420;
+      font-size: 0.72rem; font-weight: 800; padding: 4px 10px; border-radius: 8px;
+      box-shadow: var(--shadow-sm);
+    }
+    .meal-body { padding: 18px 20px; display: flex; flex-direction: column; gap: 12px; }
+    .meal-top {
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+    }
+    .meal-title {
+      font-family: var(--font-serif); font-size: 1.24rem; line-height: 1.25;
+    }
+    .meal-meta-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .tag {
+      font-size: 0.72rem; font-weight: 700; padding: 3px 8px; border-radius: 7px;
+      background: var(--surface-soft); color: var(--text-muted); border: 1px solid var(--border);
+    }
+    .tag.kcal { background: var(--accent-soft); color: #92400E; border-color: transparent; }
+    [data-theme="dark"] .tag.kcal { color: #FDE68A; }
+    .tag.prot { background: var(--primary-soft); color: var(--primary); border-color: transparent; }
+    .tag.fib { background: var(--info-soft); color: var(--info); border-color: transparent; }
+    .done-btn {
+      border: 1.5px solid var(--border); background: var(--surface-soft);
+      padding: 7px 12px; border-radius: 10px; font-size: 0.78rem; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .done-btn.checked {
+      background: var(--primary); border-color: var(--primary); color: #fff;
+    }
+    [data-theme="dark"] .done-btn.checked { color: #08120D; }
+    .ing-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 6px;
+      list-style: none;
+    }
+    .ing-grid li {
+      font-size: 0.83rem; padding: 6px 10px; border-radius: 8px;
+      background: var(--surface-soft); border: 1px solid var(--border);
+    }
+    .steps-toggle {
+      border: 1px solid var(--border); background: var(--bg-alt);
+      padding: 9px 14px; border-radius: 10px; font-weight: 700; font-size: 0.83rem;
+      cursor: pointer; display: flex; align-items: center; justify-content: space-between;
+      width: 100%; transition: background 0.15s ease;
+    }
+    .steps-toggle:hover { background: var(--primary-soft); color: var(--primary); }
+    .steps-wrap { display: none; margin-top: 8px; }
+    .steps-wrap.open { display: block; }
+    .step-list { list-style: none; counter-reset: st; display: grid; gap: 8px; }
+    .step-list li {
+      counter-increment: st;
+      display: grid; grid-template-columns: 28px 1fr; gap: 10px; align-items: start;
+      font-size: 0.88rem; padding: 10px 12px; border-radius: 10px;
+      background: var(--surface-soft); border: 1px solid var(--border);
+    }
+    .step-list li::before {
+      content: counter(st);
+      width: 26px; height: 26px; border-radius: 50%;
+      background: var(--primary); color: #fff;
+      font-weight: 800; font-size: 0.78rem; display: grid; place-items: center;
+    }
+    [data-theme="dark"] .step-list li::before { color: #09130E; }
+    .timer-inline {
+      margin-top: 6px; display: inline-flex; align-items: center; gap: 5px;
+      background: var(--accent-soft); color: #92400E; border: 1px solid rgba(217,119,6,0.35);
+      padding: 4px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 700;
+      cursor: pointer;
+    }
+    [data-theme="dark"] .timer-inline { color: #FDE68A; }
+    .meal-tip {
+      margin-top: 10px; font-size: 0.82rem; color: var(--text-muted);
+      background: var(--primary-soft); padding: 9px 12px; border-radius: 10px;
+      border-left: 3px solid var(--primary);
+    }
+
+    /* Cards / Sections for Other Tabs */
+    .section-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px; margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .section-card h3 {
+      font-family: var(--font-serif); font-size: 1.25rem; margin-bottom: 8px;
+    }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .chart-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .svg-chart-wrap { width: 100%; overflow-x: auto; }
+    .checklist-group h4 {
+      font-size: 0.86rem; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--primary); margin: 16px 0 8px; font-weight: 800;
+    }
+    .chk-row {
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 11px 12px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--surface-soft); margin-bottom: 8px; cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .chk-row:hover { border-color: var(--primary); }
+    .chk-row.checked { opacity: 0.6; }
+    .chk-row.checked .chk-title { text-decoration: line-through; }
+    .chk-title { font-weight: 700; font-size: 0.9rem; }
+    .chk-detail { font-size: 0.8rem; color: var(--text-muted); margin-top: 2px; }
+    .search-row {
+      display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; align-items: center;
+    }
+    .search-input {
+      flex: 1; min-width: 200px; padding: 10px 14px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--surface-soft); font-size: 0.9rem;
+    }
+    .btn-primary {
+      background: var(--primary); color: #fff; border: none;
+      padding: 10px 16px; border-radius: 12px; font-weight: 700; font-size: 0.85rem;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    }
+    [data-theme="dark"] .btn-primary { color: #09130E; }
+    .btn-ghost {
+      background: var(--surface-soft); color: var(--text); border: 1px solid var(--border);
+      padding: 9px 14px; border-radius: 12px; font-weight: 700; font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    /* Timer Lab */
+    .timer-display {
+      text-align: center; padding: 28px 18px; border-radius: 20px;
+      background: linear-gradient(155deg, #1F4D3A, #132F23); color: #fff;
+      margin-bottom: 18px;
+    }
+    .timer-big {
+      font-size: clamp(2.8rem, 8vw, 4.4rem); font-weight: 800;
+      font-variant-numeric: tabular-nums; letter-spacing: 0.04em; color: #FDE68A;
+    }
+    .timer-presets {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 10px;
+    }
+    .preset-card {
+      border: 1px solid var(--border); background: var(--surface-soft);
+      border-radius: 14px; padding: 14px; text-align: left; cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .preset-card:hover { border-color: var(--primary); transform: translateY(-1px); }
+    .preset-card strong { display: block; font-size: 0.92rem; }
+    .preset-card span { font-size: 0.78rem; color: var(--text-muted); }
+
+    /* Photo Gallery */
+    .gallery-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px;
+    }
+    .gallery-item {
+      border-radius: 14px; overflow: hidden; border: 1px solid var(--border);
+      background: var(--surface-soft);
+    }
+    .gallery-item img { width: 100%; height: 140px; object-fit: cover; display: block; }
+    .gallery-item figcaption { padding: 8px 10px; font-size: 0.78rem; font-weight: 700; }
+
+    /* Pouch Table */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { background: var(--surface-soft); font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); }
+
+    /* Code block for README/GitHub tab */
+    pre.code {
+      background: #101A15; color: #D1FAE5; padding: 14px; border-radius: 12px;
+      overflow-x: auto; font-size: 0.8rem; line-height: 1.5; margin-top: 8px;
+    }
+
+    /* Floating Mini Timer */
+    .float-timer {
+      position: fixed; bottom: 18px; right: 18px; z-index: 60;
+      background: #1F4D3A; color: #fff; border-radius: 999px;
+      padding: 10px 16px; display: none; align-items: center; gap: 10px;
+      box-shadow: var(--shadow-md); font-weight: 800; font-size: 0.88rem;
+      cursor: pointer; border: 2px solid #86EFAC;
+    }
+    .float-timer.show { display: flex; }
+    .float-timer .ft-time { color: #FDE68A; font-variant-numeric: tabular-nums; }
+
+    /* Toast */
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(80px);
+      background: #1B2420; color: #fff; padding: 10px 18px; border-radius: 999px;
+      font-size: 0.84rem; font-weight: 600; z-index: 70; opacity: 0;
+      transition: all 0.25s ease; pointer-events: none; box-shadow: var(--shadow-md);
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+    /* Footer */
+    footer {
+      margin-top: 30px; padding: 20px 0 36px; border-top: 1px solid var(--border);
+      color: var(--text-muted); font-size: 0.8rem; text-align: center;
+    }
+
+    /* Responsive */
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; padding: 18px; }
+      .meal-grid { grid-template-columns: 1fr; }
+      .meal-media { height: 210px; }
+      .habits-bar { grid-template-columns: 1fr; }
+      .two-col { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .macro-grid { grid-template-columns: repeat(2, 1fr); }
+      .day-strip { gap: 4px; }
+      .day-btn { padding: 8px 3px; }
+      .day-btn .d-meta { display: none; }
+      .icon-btn span.hide-sm { display: none; }
+    }
+    @media print {
+      .topbar, .day-strip, .habits-bar, .float-timer, .toast, footer, .steps-toggle, .done-btn, .timer-inline { display: none !important; }
+      .steps-wrap { display: block !important; }
+      body { background: #fff; color: #000; padding: 0; }
+      .meal-card, .section-card { break-inside: avoid; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="container">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon">🥗</div>
+        <div>
+          PG Zero-Stove Plan
+          <small>73 kg • 15 km/day • 7:30 PM Cutoff</small>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn" id="printBtn" title="Print / Save PDF">🖨️ <span class="hide-sm">Print</span></button>
+        <button class="icon-btn" id="themeBtn" title="Toggle Dark/Light Mode">🌙 <span class="hide-sm">Theme</span></button>
+      </div>
+    </div>
+    <nav class="nav-tabs" id="navTabs" role="tablist">
+      <button class="nav-tab active" data-view="daily">📅 Daily Plan</button>
+      <button class="nav-tab" data-view="timers">⏱️ Timers</button>
+      <button class="nav-tab" data-view="prep">🥣 Sunday Prep</button>
+      <button class="nav-tab" data-view="grocery">🛒 Grocery List</button>
+      <button class="nav-tab" data-view="analytics">📊 Nutrition &amp; Tips</button>
+      <button class="nav-tab" data-view="deploy">🚀 GitHub Guide</button>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <!-- Hero -->
+  <section class="hero">
+    <div>
+      <div class="hero-eyebrow">⚡ Zero-Stove • Egg Boiler + Omelette Maker + Blender</div>
+      <h1>Your Personal Weekly Meal Blueprint</h1>
+      <p>Every meal, soak, shake, and step-by-step zero-stove instruction—built around PG meals, all-day buttermilk, office watermelon &amp; sprouts at 6:45 PM, and a clean 7:30 PM cutoff.</p>
+      <div class="rule-pills">
+        <span class="pill">Whole Eggs (with Yolks)</span>
+        <span class="pill">3 Weekday Slots Only</span>
+        <span class="pill">No 4:30 PM Routine</span>
+        <span class="pill">1 Pack Rolled Oats</span>
+        <span class="pill">No PB / Cinnamon / Cardamom</span>
+        <span class="pill">No Coconut Water</span>
+      </div>
+    </div>
+    <div class="live-box">
+      <div class="live-top">
+        <span class="live-dot">Live Eating Window</span>
+        <span id="liveClock" style="font-size:0.78rem;color:#C5DBD0;font-variant-numeric:tabular-nums;">--:--</span>
+      </div>
+      <div class="live-status" id="windowStatus">Checking schedule…</div>
+      <div class="live-countdown" id="windowCountdown">--:--:--</div>
+      <div class="live-sub" id="windowSub">Cutoff: 7:30 PM sharp</div>
+      <div class="ring-row">
+        <svg class="ring-svg" viewBox="0 0 48 48">
+          <circle cx="24" cy="24" r="20" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="5"></circle>
+          <circle id="progressRing" cx="24" cy="24" r="20" fill="none" stroke="#4ADE80" stroke-width="5"
+                  stroke-linecap="round" stroke-dasharray="125.66" stroke-dashoffset="125.66"
+                  transform="rotate(-90 24 24)"></circle>
+        </svg>
+        <div class="ring-label">
+          <strong id="progressText">0 / 0 completed</strong>
+          <span id="progressDayLabel">Selected day checklist</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DAILY VIEW -->
+  <section class="view active" id="view-daily">
+    <div class="day-strip" id="dayStrip"></div>
+    <div id="dayContent"></div>
+  </section>
+
+  <!-- TIMERS VIEW -->
+  <section class="view" id="view-timers">
+    <div class="section-card">
+      <h3>Zero-Stove Kitchen Timers</h3>
+      <p style="color:var(--text-muted);font-size:0.88rem;margin-bottom:16px;">Tap any preset (or the timer pill inside a meal step) — plays a gentle chime when ready even as you browse other tabs.</p>
+      <div class="timer-display">
+        <div id="timerLabel" style="font-size:0.9rem;font-weight:700;color:#86EFAC;margin-bottom:6px;">Select a preset or set minutes</div>
+        <div class="timer-big" id="timerDisplay">10:00</div>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px;">
+          <button class="btn-primary" id="timerStartBtn">▶ Start</button>
+          <button class="btn-ghost" id="timerPauseBtn" style="color:#1B2420;background:#F4F9F6;">⏸ Pause</button>
+          <button class="btn-ghost" id="timerResetBtn" style="color:#1B2420;background:#E2ECE7;">↺ Reset</button>
+        </div>
+        <div style="margin-top:14px;display:flex;gap:8px;justify-content:center;align-items:center;">
+          <input type="number" id="customMins" min="1" max="120" value="8" style="width:74px;padding:6px 10px;border-radius:8px;border:none;color:#1B2420;font-weight:700;text-align:center;" />
+          <button class="btn-ghost" id="setCustomBtn" style="color:#fff;border-color:rgba(255,255,255,0.35);background:transparent;">Set Custom Min</button>
+        </div>
+      </div>
+      <div class="timer-presets" id="timerPresets"></div>
+    </div>
+  </section>
+
+  <!-- SUNDAY PREP VIEW -->
+  <section class="view" id="view-prep">
+    <div class="section-card">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;">
+        <h3>Sunday 20-Minute Zero-Stove Prep</h3>
+        <button class="btn-ghost" id="resetPrepBtn">↺ Reset Prep Checks</button>
+      </div>
+      <p style="color:var(--text-muted);font-size:0.86rem;margin-bottom:10px;">Always do your <strong>dry blender batch first</strong> while the jar is completely dry—then pre-pack 5 morning seed pouches so weekday mornings take under 8 minutes.</p>
+      <div id="prepChecklist"></div>
+    </div>
+    <div class="section-card">
+      <h3>Pre-Portioned Dry Pouch Matrix (Mon–Fri)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Day</th><th>AM Almonds + Pumpkin Seeds</th><th>Lunch Moong Soak (Dry)</th><th>Sattu Powder</th><th>Chaas Extras</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Monday</strong></td><td>15 g almonds + 25 g pumpkin</td><td>—</td><td>35 g (Lunch)</td><td>1 amla</td></tr>
+            <tr><td><strong>Tuesday</strong></td><td>30 g almonds + 20 g pumpkin</td><td>45 g (soak Mon night)</td><td>35 g (AM)</td><td>1 amla + 15 g sesame + 7 g flax</td></tr>
+            <tr><td><strong>Wednesday</strong></td><td>10 g almonds + 10 g pumpkin</td><td>—</td><td>— <em>(optional +30 g)</em></td><td>1 amla + ½ tsp roasted jeera</td></tr>
+            <tr><td><strong>Thursday</strong></td><td>15 g almonds + 15 g pumpkin</td><td>70 g* (soak Wed night)</td><td>30 g (Lunch)</td><td>1 amla + 15 g sesame + 7 g flax</td></tr>
+            <tr><td><strong>Friday</strong></td><td>15 g almonds + 15 g pumpkin</td><td>—</td><td>30 g (AM)</td><td>1 amla + ½ tsp roasted jeera</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:0.78rem;color:var(--text-muted);margin-top:8px;">*If measuring 70 g moong <em>after</em> soaking instead of dry weight, use ~25–30 g dry.</p>
+    </div>
+    <div class="section-card">
+      <h3>Dish &amp; Ingredient Visual Reference</h3>
+      <div class="gallery-grid" id="photoGallery"></div>
+    </div>
+  </section>
+
+  <!-- GROCERY VIEW -->
+  <section class="view" id="view-grocery">
+    <div class="section-card">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;">
+        <h3>Weekly Shopping Checklist</h3>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="toggle-btn on" id="toggleWeekendFish">🐟 Include Optional Sat/Sun Sardines</button>
+          <button class="btn-primary" id="copyGroceryBtn">📋 Copy Unchecked</button>
+          <button class="btn-ghost" id="resetGroceryBtn">↺ Reset</button>
+        </div>
+      </div>
+      <div class="search-row">
+        <input class="search-input" id="grocerySearch" type="text" placeholder="Search ingredients (e.g., oats, amla, eggs, moong)…" />
+      </div>
+      <div id="groceryCount" style="font-size:0.82rem;color:var(--text-muted);margin-bottom:6px;"></div>
+      <div id="groceryList"></div>
+    </div>
+  </section>
+
+  <!-- ANALYTICS & TIPS VIEW -->
+  <section class="view" id="view-analytics">
+    <div class="section-card">
+      <h3>Mon–Fri Nutrition Comparison</h3>
+      <p style="color:var(--text-muted);font-size:0.84rem;margin-bottom:12px;">Approximate estimates assuming standard ~50 g whole eggs, ~1 tsp ghee/oil, ~150 ml sambar (Mon/Thu), ~150 g cooked PG sabzi, ~250 ml PG buttermilk, and ~100 g sprouts + 250–300 g watermelon in the evening.</p>
+      <div class="chart-controls">
+        <button class="nav-tab active" data-metric="calories">Calories (kcal)</button>
+        <button class="nav-tab" data-metric="protein">Protein (g)</button>
+        <button class="nav-tab" data-metric="fibre">Fibre (g)</button>
+      </div>
+      <div class="svg-chart-wrap" id="macroChart"></div>
+      <div class="macro-grid" style="margin-top:16px;margin-bottom:0;">
+        <div class="macro-card"><div class="m-label">5-Day Avg Calories</div><div class="m-val">~1,618</div><div class="m-sub">kcal/day (excl. boosts)</div></div>
+        <div class="macro-card"><div class="m-label">5-Day Avg Protein</div><div class="m-val">~76 g</div><div class="m-sub">~1.04 g/kg at 73 kg</div></div>
+        <div class="macro-card"><div class="m-label">5-Day Avg Fibre</div><div class="m-val">~36 g</div><div class="m-sub">Above 30 g/2,000 kcal guide</div></div>
+        <div class="macro-card"><div class="m-label">Mon–Fri Total Eggs</div><div class="m-val">18 total</div><div class="m-sub">15 own + 3 PG (Mon/Tue/Thu)</div></div>
+      </div>
+    </div>
+    <div class="two-col">
+      <div class="section-card">
+        <h3>Honest Watch-Outs &amp; Fixes</h3>
+        <ul style="padding-left:18px;font-size:0.87rem;display:grid;gap:8px;">
+          <li><strong>Steep deficit &amp; Wednesday dip:</strong> At 73 kg walking 15 km/day, ~1,618 kcal/day avg (and Wed ~1,150 kcal / ~48 g P) is fairly low. Taking Wed night's 4 small PG chicken pcs or adding 30 g sattu helps energy and leg recovery.</li>
+          <li><strong>Vitamin A:</strong> Choose <em>orange-fleshed</em> sweet potato when available; adding 1 raw carrot on Mon/Fri keeps beta-carotene steady.</li>
+          <li><strong>Vitamin C &amp; Iron:</strong> Your daily de-seeded amla pairs wonderfully with oats, moong, rajma, and sattu for non-haem iron absorption. Keep coffee ~1 hr away from iron-rich meals.</li>
+          <li><strong>Calcium:</strong> Stronger on Tue/Thu (white sesame + milk + buttermilk); slightly lighter on Mon/Wed/Fri without paneer/sesame. Sat/Sun canned sardines (bones included) add ~679 mg calcium/100 g.</li>
+          <li><strong>Vitamin D &amp; Iodine:</strong> Food alone won't reliably hit 600 IU Vit D—get <strong>15–20 min midday sunlight</strong>. Season primarily with <strong>packed iodised white salt</strong> (≤5 g/day total added salt).</li>
+          <li><strong>Routine checkups:</strong> Periodically check a lipid panel, CBC/ferritin, Vitamin B12, and 25-OH Vitamin D blood test with your doctor.</li>
+        </ul>
+      </div>
+      <div class="section-card">
+        <h3>Zero-Stove Appliance &amp; Safety Rules</h3>
+        <ul style="padding-left:18px;font-size:0.87rem;display:grid;gap:8px;">
+          <li><strong>Always de-seed amla:</strong> Cut fleshy segments away from the hard centre seed before blending, and drink amla buttermilk <em>fresh</em>.</li>
+          <li><strong>Dry blender first:</strong> Always grind flax, sesame, oats, and roasted chana in a bone-dry jar so blades don't clump.</li>
+          <li><strong>Food safety (≤4°C):</strong> Refrigerate boiled eggs or saved PG chicken within 2 hours (1 hr above 32°C). Boiled eggs in shell keep up to 7 days chilled.</li>
+          <li><strong>Sardine tin etiquette:</strong> Drain &amp; rinse brine lightly, mash soft bones for calcium, rinse empty tin with soap, tie in a bag, and discard in an outside/common dustbin.</li>
+          <li><strong>Water front-loading:</strong> Aim for 3.5–4 L/day (14–16 glasses), mostly before ~8:30 PM to avoid waking up overnight.</li>
+          <li><strong>Save/Reset Progress:</strong> All checkoffs, water counts, and habits stay safely inside your browser's local storage.</li>
+        </ul>
+        <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn-ghost" id="exportDataBtn">⬇ Export Backup JSON</button>
+          <button class="btn-ghost" id="resetAllBtn" style="color:var(--coral);">🗑 Reset All Progress</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GITHUB DEPLOY VIEW -->
+  <section class="view" id="view-deploy">
+    <div class="section-card">
+      <h3>Host This Website Free on GitHub Pages (2 Minutes)</h3>
+      <ol style="padding-left:20px;display:grid;gap:10px;font-size:0.9rem;margin-top:10px;">
+        <li><strong>Create a GitHub repository:</strong> Sign in at GitHub → click <strong>+ → New repository</strong> → name it <code>pg-meal-plan</code> → set visibility to <strong>Public</strong> → click <strong>Create repository</strong>.</li>
+        <li><strong>Upload <code>index.html</code>:</strong> Click <strong>uploading an existing file</strong> → drag in <code>index.html</code> (and optional <code>README.md</code> &amp; <code>.nojekyll</code>) → click <strong>Commit changes</strong>.</li>
+        <li><strong>Turn on GitHub Pages:</strong> Open repository <strong>Settings → Pages</strong> → under <em>Build and deployment / Source</em> choose <strong>Deploy from a branch</strong> → select <code>main</code> branch &amp; <code>/ (root)</code> → click <strong>Save</strong>.</li>
+        <li><strong>Open on your phone &amp; install as an app:</strong> Wait ~60 seconds and open your live URL. On Android Chrome or iPhone Safari, tap <strong>Add to Home Screen</strong> so it works like a native daily app!</li>
+      </ol>
+      <pre class="code"># Or push via Git from your computer:
+git init
+git add index.html README.md .nojekyll
+git commit -m "Launch zero-stove PG meal plan"
+git branch -M main
+git remote add origin https://github.com/YOUR-USERNAME/pg-meal-plan.git
+git push -u origin main</pre>
+      <p style="font-size:0.84rem;color:var(--text-muted);margin-top:10px;"><strong>Want to tweak a gram weight or meal later?</strong> Open <code>index.html</code> in GitHub's built-in editor (pencil icon), search for <code>window.PLAN_DATA</code>, edit the text/number directly, and commit—GitHub Pages updates automatically in ~30–60 seconds.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    Built for zero-stove PG living • Progress saves automatically in your browser (localStorage) • Macro values are approximate estimates.
+  </div>
+</footer>
+
+<div class="float-timer" id="floatTimer" title="Click to open Timers tab">
+  <span>⏱️</span>
+  <span id="ftLabel">Timer</span>
+  <span class="ft-time" id="ftTime">00:00</span>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+window.PLAN_DATA = {"days": [{"id": "mon", "short": "Mon", "name": "Monday", "tagline": "PG Idli Start + Oats Omelette + Sattu Chaas", "ownEggs": 3, "pgEggs": 1, "totalEggs": 4, "calories": 1723, "protein": 82, "fibre": 34, "note": "PG gives 1 boiled egg today — use 1 PG + 1 own egg in the morning (or 2 own if skipped).", "isWeekend": false, "slots": [{"id": "mon-am", "type": "Morning", "time": "7:30–8:30 AM", "title": "PG Idli + Boiled Eggs + Almond-Pumpkin Shake", "calories": 876, "protein": 41, "fibre": 11, "photo": "https://hebbarskitchen.com/wp-content/uploads/2025/07/Idli-Sambar-Recipe-Hotel-Style-Tiffin-Sambar-2-scaled.jpeg", "fallbackEmoji": "🥣", "fallbackBg": "linear-gradient(135deg,#FDE68A,#F59E0B)", "secondaryPhoto": "https://www.eatingbirdfood.com/wp-content/uploads/2023/02/banana-almond-butter-smoothie-hero.jpg", "appliances": ["Egg Boiler", "Blender", "PG Meal"], "ingredients": ["3 medium PG idlis (+ ~150 ml PG sambar if taken)", "2 boiled whole eggs (1 PG egg + 1 own egg, with yolks)", "250 ml toned milk", "15 g soaked almonds (soaked Sunday night)", "25 g raw pumpkin seeds", "1 medium banana"], "steps": [{"text": "Add your own egg(s) to the egg boiler with the measured water cup for hard-boiled eggs.", "timer": {"label": "Hard-Boil Eggs", "sec": 600}}, {"text": "Drain Sunday night's soaked almonds (15 g) and rinse lightly. Peel skins if preferred — though skins carry extra fibre."}, {"text": "Blend 250 ml milk + soaked almonds + 25 g pumpkin seeds on high for 45–60 sec until smooth, then add 1 peeled banana and blend 20 sec more."}, {"text": "Peel the boiled eggs under cool water, slice in half, and season with a light pinch of packed iodised white salt and black pepper."}, {"text": "Pair with 3 PG idlis and ~150 ml sambar (keep oily chutney light, max 1 tbsp) alongside your shake."}], "tip": "If blending 25 g pumpkin seeds feels gritty in a smaller jar, blend them with just 50 ml milk first for 30 sec before pouring in the rest."}, {"id": "mon-lu", "type": "Lunch", "time": "12:30–1:30 PM", "title": "2-Egg Oats Omelette + Peas + Sattu Amla Chaas", "calories": 647, "protein": 32, "fibre": 17, "photo": "https://www.lisashealthykitchen.com/wp-content/uploads/Cottage-Cheese-Omelette.jpg", "fallbackEmoji": "🍳", "fallbackBg": "linear-gradient(135deg,#BBF7D0,#15803D)", "secondaryPhoto": "https://www.indianveggiedelight.com/wp-content/uploads/2023/01/masala-chaas-featured.jpg", "appliances": ["Egg Boiler / Steamer", "Mini Omelette Maker", "Blender"], "ingredients": ["2 whole eggs (own)", "25 g rolled oats (pre-pulsed dry or blended wet)", "1 tsp ghee (for greasing omelette maker)", "75 g green peas (fresh or frozen)", "PG daily sabzi (~150 g cooked)", "1 fresh amla (~45 g, de-seeded)", "250 ml PG buttermilk + 35 g sattu powder", "Optional: chopped onion, tomato, green chilli, pinch iodised salt & turmeric"], "steps": [{"text": "Steam 75 g green peas in a small steel bowl inside your egg boiler steamer until tender.", "timer": {"label": "Steam Green Peas", "sec": 360}}, {"text": "If oats aren't pre-pulsed, blend 25 g rolled oats + 2 eggs + 2 tbsp water/buttermilk + turmeric & a pinch of iodised salt until thick and smooth. Stir in finely chopped onion, tomato & chilli."}, {"text": "Preheat the mini omelette maker, grease lightly with 1 tsp ghee, pour the oat-egg batter in (cook in 2 batches if mini plate is shallow), close lid, and cook until golden and set through.", "timer": {"label": "Oats Omelette", "sec": 420}}, {"text": "Core the fresh amla and discard the hard centre seed! Cut into chunks, add to blender with 250 ml PG buttermilk + 35 g sattu powder (+ mint/roasted jeera if handy). Blend 30 sec until frothy."}, {"text": "Taste before adding extra salt since PG buttermilk may already be salted. Drink the amla-sattu shake fresh — it thickens and turns tangy if left sitting."}], "tip": "Pair the fresh amla right with lunch so Vitamin C boosts iron absorption from oats, sattu, and green peas."}, {"id": "mon-ev", "type": "Evening Final Meal", "time": "6:45–7:30 PM", "title": "Office Sprouts + Watermelon Bowl", "calories": 200, "protein": 10, "fibre": 7, "photo": "https://www.indianhealthyrecipes.com/wp-content/uploads/2022/04/sprouts-salad.jpg", "fallbackEmoji": "🍉", "fallbackBg": "linear-gradient(135deg,#FECDD3,#E11D48)", "secondaryPhoto": "https://www.gettystewart.com/wp-content/uploads/2015/07/bowl-of-cubed-watermelon-sq.jpg", "appliances": ["No-Cook (Office)"], "ingredients": ["~100 g sprouts (prefer lightly steamed if offered)", "~250–300 g diced watermelon bowl (or unsweetened watermelon juice)"], "steps": [{"text": "Choose lightly steamed sprouts over completely raw sprouts whenever your office provides them — gentler on digestion overnight."}, {"text": "Chew sprouts thoroughly and squeeze a little fresh lemon if available. Pick whole diced watermelon over juice when you want extra fibre and fullness."}, {"text": "Finish eating by 7:30 PM sharp. From 7:30 PM onward, stick strictly to plain water (or unsweetened black/green tea)."}], "tip": "Walking after 7:30 PM? Give watermelon + sprouts ~30 min to settle before brisk walking, and sip water with a tiny pinch of iodised salt if you sweat heavily."}, {"id": "mon-nt", "type": "Night Routine", "time": "Before Bed", "title": "Soak for Tuesday (Almonds + Green Moong)", "calories": 0, "protein": 0, "fibre": 0, "photo": "https://assets.heartfoundation.org.nz/images/nutrition/page-heros/nuts-and-seeds-hero.webp?mtime=1669000908", "fallbackEmoji": "🌙", "fallbackBg": "linear-gradient(135deg,#C7D2FE,#4338CA)", "appliances": ["No-Cook (Prep)"], "ingredients": ["30 g raw almonds (for Tuesday morning shake)", "45 g whole green moong dal, dry weight (for Tuesday lunch chilla/omelette)"], "steps": [{"text": "Place 30 g almonds in a clean glass/cup and cover with plenty of drinking water. Cover with a lid."}, {"text": "Rinse 45 g dry whole green moong dal twice, drain, then soak in ~3x drinking water in a separate covered bowl."}, {"text": "If your room is very warm, soak the moong in the fridge if available so it stays fresh overnight without souring."}], "tip": "Keep your Tuesday sweet potato (120 g) and clean blender jar right next to the bowl so morning takes under 8 minutes."}]}, {"id": "tue", "short": "Tue", "name": "Tuesday", "tagline": "Sweet Potato + Sattu Shake + Moong Dal Omelette", "ownEggs": 3, "pgEggs": 1, "totalEggs": 4, "calories": 1798, "protein": 85, "fibre": 39, "note": "PG gives 1 egg today. Choose orange-fleshed sweet potato whenever available for Vitamin A.", "isWeekend": false, "slots": [{"id": "tue-am", "type": "Morning", "time": "7:30–8:30 AM", "title": "2-Egg Omelette + Sweet Potato + Sattu Milk Shake", "calories": 960, "protein": 43, "fibre": 17, "photo": "https://onolicioushawaii.com/wp-content/uploads/2024/08/steamed-sweet-potatoes-1.jpg", "fallbackEmoji": "🍠", "fallbackBg": "linear-gradient(135deg,#FED7AA,#EA580C)", "secondaryPhoto": "https://www.eatingbirdfood.com/wp-content/uploads/2023/02/banana-almond-butter-smoothie-hero.jpg", "appliances": ["Egg Boiler / Steamer", "Mini Omelette Maker", "Blender"], "ingredients": ["2 whole eggs (use 1 PG + 1 own, or 2 own)", "120 g sweet potato (orange-fleshed preferred)", "1 tsp ghee/oil + onion/green chilli/pepper/iodised salt", "~250 ml PG milk", "35 g sattu powder + 30 g soaked almonds + 20 g pumpkin seeds + 1 banana"], "steps": [{"text": "Scrub and slice 120 g sweet potato into even ~1 cm thick rounds so they steam evenly inside the boiler steamer tray.", "timer": {"label": "Steam Sweet Potato", "sec": 720}}, {"text": "Whisk 2 eggs with chopped onion, green chilli, black pepper & a pinch of iodised salt. Grease omelette maker with 1 tsp ghee/oil and cook covered until set.", "timer": {"label": "2-Egg Omelette", "sec": 300}}, {"text": "Drain and rinse the 30 g almonds soaked Monday night."}, {"text": "Blend ~250 ml PG milk + soaked almonds + 20 g pumpkin seeds for 45 sec, then add 35 g sattu + 1 peeled banana and blend 25 sec until creamy."}, {"text": "Serve omelette with warm sweet potato slices dusted lightly with chaat masala or black pepper."}], "tip": "If you ever drink coffee in the morning, keep it ~1 hour away from this meal so it doesn't blunt iron absorption from sattu & eggs."}, {"id": "tue-lu", "type": "Lunch", "time": "12:30–1:30 PM", "title": "Moong Dal Omelette + Sesame-Flax Amla Chaas", "calories": 639, "protein": 32, "fibre": 16, "photo": "https://www.indianveggiedelight.com/wp-content/uploads/2022/12/moong-dal-chilla-featured.jpg", "fallbackEmoji": "🥞", "fallbackBg": "linear-gradient(135deg,#DCFCE7,#16A34A)", "secondaryPhoto": "https://www.spiceupthecurry.com/wp-content/uploads/2022/03/mint-chaas-1.jpg", "appliances": ["Mini Omelette Maker", "Blender"], "ingredients": ["45 g soaked whole green moong dal (soaked Monday night)", "2 whole eggs (own)", "1 tsp ghee/oil + ginger, green chilli, cumin & iodised salt", "PG daily sabzi (~150 g cooked)", "1 fresh amla (~45 g, de-seeded)", "250 ml PG buttermilk + 15 g white sesame powder + 1 tbsp (~7 g) ground flaxseed"], "steps": [{"text": "Drain the 45 g soaked green moong completely and rinse once."}, {"text": "Blend soaked moong + 2 whole eggs + small piece ginger + 1 green chilli + ½ tsp cumin + 2–3 tbsp water + pinch iodised salt until a pourable batter forms."}, {"text": "Grease mini omelette maker with 1 tsp ghee/oil. Pour half the batter, close lid, and cook until edges crisp and centre sets cleanly; repeat for round 2.", "timer": {"label": "Moong Omelette Round", "sec": 360}}, {"text": "Quickly rinse blender jar, then blend 1 de-seeded amla + 250 ml PG buttermilk + 15 g roasted white sesame powder + 1 tbsp ground flaxseed for 25 sec."}, {"text": "Enjoy warm moong omelette alongside PG sabzi and fresh sesame-flax amla chaas."}], "tip": "If you haven't ground flax/sesame into powder yet on Sunday, always dry-grind them BEFORE adding wet buttermilk or moong."}, {"id": "tue-ev", "type": "Evening Final Meal", "time": "6:45–7:30 PM", "title": "Office Sprouts + Watermelon Bowl", "calories": 200, "protein": 10, "fibre": 7, "photo": "https://www.indianhealthyrecipes.com/wp-content/uploads/2022/04/sprouts-salad.jpg", "fallbackEmoji": "🍉", "fallbackBg": "linear-gradient(135deg,#FECDD3,#E11D48)", "appliances": ["No-Cook (Office)"], "ingredients": ["~100 g sprouts (lightly steamed if offered)", "~250–300 g diced watermelon bowl (or unsweetened juice)"], "steps": [{"text": "Eat office sprouts + watermelon bowl between 6:45 PM and 7:30 PM."}, {"text": "Stop all food & caloric drinks after 7:30 PM. Plain water or unsweetened tea only."}], "tip": "Keep your drinking bottle topped up right through 8:30 PM so you stay hydrated without waking up at night."}, {"id": "tue-nt", "type": "Night Routine", "time": "Before Bed", "title": "Soak 10 g Almonds for Wednesday", "calories": 0, "protein": 0, "fibre": 0, "photo": "https://assets.heartfoundation.org.nz/images/nutrition/page-heros/nuts-and-seeds-hero.webp?mtime=1669000908", "fallbackEmoji": "🌙", "fallbackBg": "linear-gradient(135deg,#C7D2FE,#4338CA)", "appliances": ["No-Cook (Prep)"], "ingredients": ["10 g raw almonds (Wednesday morning shake)"], "steps": [{"text": "Soak 10 g almonds in a covered cup of drinking water."}, {"text": "Optional (if you have a fridge): combine Wednesday's 60 g rolled oats + 150 ml PG milk in a covered jar overnight for instant cold creamy oats."}], "tip": "Tomorrow (Wednesday) is your lightest day — decide tonight if you'd like to grab PG chicken pieces at 6:45 PM or add a quick protein boost."}]}, {"id": "wed", "short": "Wed", "name": "Wednesday", "tagline": "Oats Bowl + Sweet Potato & Boiled Eggs (Light Day)", "ownEggs": 2, "pgEggs": 0, "totalEggs": 2, "calories": 1150, "protein": 48, "fibre": 26, "note": "Heads-up: Wednesday sits low (~1,150 kcal / ~48 g P) — toggle the optional boost below to see how adding PG chicken or extra eggs + sattu balances your week.", "isWeekend": false, "hasBoostToggle": true, "boostData": {"label": "Add Wed Boost: 4 small PG chicken pcs (6:45 PM) + 30 g sattu in chaas", "addCalories": 280, "addProtein": 20, "addFibre": 4}, "slots": [{"id": "wed-am", "type": "Morning", "time": "7:30–8:30 AM", "title": "60 g Oats + PG Milk + Banana-Seed Shake", "calories": 533, "protein": 19, "fibre": 11, "photo": "https://healthiersteps.com/wp-content/uploads/2016/01/vegan-banana-oatmeal.jpg", "fallbackEmoji": "🥣", "fallbackBg": "linear-gradient(135deg,#FEF3C7,#D97706)", "appliances": ["Blender", "No-Cook"], "ingredients": ["60 g rolled oats (from your single pack)", "150 ml PG milk", "1 medium banana", "10 g soaked almonds (soaked Tuesday night)", "10 g raw pumpkin seeds", "Cold water (~100–150 ml) for shake base"], "steps": [{"text": "If you didn't soak oats overnight, soak 60 g rolled oats in 150 ml warm/room-temp PG milk for 10–15 minutes to soften."}, {"text": "Drain the 10 g soaked almonds. Add almonds + 10 g pumpkin seeds + 1 banana + ~100–150 ml drinking water (or splash of the milk) into blender."}, {"text": "Blend 45 sec until smooth. Either pour this banana-seed milk straight over your softened oats bowl or drink it alongside."}], "tip": "If you like a thicker bowl without buying extra oats, blend 15 g of the 60 g oats right inside the shake."}, {"id": "wed-lu", "type": "Lunch", "time": "12:30–1:30 PM", "title": "2 Boiled Eggs + Sweet Potato + Jeera Amla Chaas", "calories": 417, "protein": 19, "fibre": 9, "photo": "https://thefoodpornographer.com/wp-content/uploads/2010/04/4526172182.jpg", "fallbackEmoji": "🥚", "fallbackBg": "linear-gradient(135deg,#E2E8F0,#475569)", "secondaryPhoto": "https://www.indianveggiedelight.com/wp-content/uploads/2023/01/masala-chaas-featured.jpg", "appliances": ["Egg Boiler / Steamer", "Blender"], "ingredients": ["2 whole eggs (own)", "120 g sweet potato", "PG daily sabzi (~150 g cooked)", "1 fresh amla (~45 g, de-seeded)", "250 ml PG buttermilk + ½ tsp roasted cumin (jeera) powder"], "steps": [{"text": "Steam 120 g sliced sweet potato in your egg boiler steamer until fork-tender (~12 min).", "timer": {"label": "Steam Sweet Potato", "sec": 720}}, {"text": "Boil 2 own eggs hard (~10 min) — peel and season with a pinch of iodised salt & pepper.", "timer": {"label": "Hard-Boil Eggs", "sec": 600}}, {"text": "Blend 1 de-seeded fresh amla + 250 ml PG buttermilk + ½ tsp roasted cumin powder for 25 sec. Taste before salting."}, {"text": "Plate eggs + warm sweet potato + PG sabzi and drink the cooling jeera-amla chaas fresh."}], "tip": "Easy zero-effort boost on heavy walking Wednesdays: stir 30 g sattu right into this lunch chaas (+~113 kcal, +6 g protein)."}, {"id": "wed-ev", "type": "Evening Final Meal", "time": "6:45–7:30 PM", "title": "Office Sprouts + Watermelon Bowl (+ Optional PG Chicken)", "calories": 200, "protein": 10, "fibre": 7, "photo": "https://www.indianhealthyrecipes.com/wp-content/uploads/2022/04/sprouts-salad.jpg", "fallbackEmoji": "🍉", "fallbackBg": "linear-gradient(135deg,#FECDD3,#E11D48)", "appliances": ["No-Cook (Office)"], "ingredients": ["~100 g sprouts + ~250–300 g diced watermelon bowl (or juice)", "Optional boost: 4 small PG chicken pcs (packed & eaten before 7:30 PM, or chilled ≤4°C for Thu lunch)"], "steps": [{"text": "Eat sprouts + watermelon bowl between 6:45 PM and 7:30 PM."}, {"text": "Optional: If you take Wednesday night's PG chicken, either eat it before 7:30 PM or chill in a covered container within 2 hours at 4°C or below for Thursday lunch."}, {"text": "After 7:30 PM, plain water or unsweetened tea only."}], "tip": "Keeping the 4 small PG chicken pieces prevents Wednesday from dropping into a steep ~1,400+ kcal deficit on 15 km walking days."}, {"id": "wed-nt", "type": "Night Routine", "time": "Before Bed", "title": "Soak for Thursday (Almonds + 70 g Green Moong)", "calories": 0, "protein": 0, "fibre": 0, "photo": "https://assets.heartfoundation.org.nz/images/nutrition/page-heros/nuts-and-seeds-hero.webp?mtime=1669000908", "fallbackEmoji": "🌙", "fallbackBg": "linear-gradient(135deg,#C7D2FE,#4338CA)", "appliances": ["No-Cook (Prep)"], "ingredients": ["15 g raw almonds (Thursday morning shake)", "70 g whole green moong dal, dry weight (Thursday lunch — note: if you meant 70 g AFTER soaking, use ~25–30 g dry)"], "steps": [{"text": "Soak 15 g almonds in a covered cup of drinking water."}, {"text": "Rinse 70 g dry whole green moong twice, drain, and soak in plenty of drinking water (~3–4x volume, as moong swells over 2x in size)."}], "tip": "70 g dry moong becomes a generous ~160–180 g after soaking — make sure your bowl is big enough!"}]}, {"id": "thu", "short": "Thu", "name": "Thursday", "tagline": "PG Dosa + Spinach Omelette + Steamed Moong + Power Chaas", "ownEggs": 3, "pgEggs": 1, "totalEggs": 4, "calories": 1960, "protein": 94, "fibre": 44, "note": "Strongest fuel day of your week (~1,960 kcal / ~94 g P)! PG gives 1 egg today.", "isWeekend": false, "slots": [{"id": "thu-am", "type": "Morning", "time": "7:30–8:30 AM", "title": "2 PG Dosas + 2 Eggs + Almond-Pumpkin Shake", "calories": 905, "protein": 38, "fibre": 11, "photo": "https://www.indianveggiedelight.com/wp-content/uploads/2023/05/masala-dosa.jpg", "fallbackEmoji": "🫓", "fallbackBg": "linear-gradient(135deg,#FDE68A,#B45309)", "secondaryPhoto": "https://www.eatingbirdfood.com/wp-content/uploads/2023/02/banana-almond-butter-smoothie-hero.jpg", "appliances": ["Egg Boiler / Omelette Maker", "Blender", "PG Meal"], "ingredients": ["2 medium PG plain dosas (+ ~150 ml PG sambar; eat 1 if masala dosa)", "2 whole eggs (1 PG + 1 own — boiled or omelette)", "250 ml toned milk", "15 g soaked almonds (soaked Wed night) + 15 g pumpkin seeds + 1 banana"], "steps": [{"text": "Boil your egg(s) (~10 min) OR make a quick 2-egg omelette (~5 min) with black pepper and a pinch of iodised salt.", "timer": {"label": "Hard-Boil Eggs", "sec": 600}}, {"text": "Drain the 15 g soaked almonds. Blend 250 ml milk + soaked almonds + 15 g pumpkin seeds for 45 sec, then add 1 banana and blend 20 sec more."}, {"text": "Grab 2 plain dosas (ask for light oil if possible) + sambar, and eat alongside your eggs and shake."}], "tip": "If PG serves masala dosa stuffed with heavy potato masala, stick to 1 dosa so calories stay balanced."}, {"id": "thu-lu", "type": "Lunch", "time": "12:30–1:30 PM", "title": "Spinach Omelette + Steamed Moong + Loaded Sattu Chaas", "calories": 856, "protein": 47, "fibre": 26, "photo": "https://www.lisashealthykitchen.com/wp-content/uploads/Cottage-Cheese-Omelette.jpg", "fallbackEmoji": "🥬", "fallbackBg": "linear-gradient(135deg,#BBF7D0,#15803D)", "secondaryPhoto": "https://www.spiceupthecurry.com/wp-content/uploads/2022/03/mint-chaas-1.jpg", "appliances": ["Egg Boiler / Steamer", "Mini Omelette Maker", "Blender"], "ingredients": ["70 g soaked green moong dal (dry weight soaked Wed night — see note)", "2 whole eggs (own) + 75 g fresh spinach (palak)", "1 tsp ghee/oil + onion/green chilli/pepper/iodised salt", "PG daily sabzi (~150 g cooked)", "250 ml PG buttermilk + 1 fresh amla (de-seeded) + 30 g sattu + 1 tbsp (~7 g) ground flaxseed + 15 g white sesame powder"], "steps": [{"text": "Drain and rinse the soaked moong. Put it in a small steel bowl with 2–3 tbsp water & a pinch of salt inside the egg boiler steamer; steam until tender but not mushy.", "timer": {"label": "Steam Soaked Moong", "sec": 600}}, {"text": "Wash 75 g spinach leaves thoroughly, shake dry, and chop finely so it cooks through quickly."}, {"text": "Whisk 2 eggs + chopped spinach + onion/chilli/salt/pepper. Grease omelette maker with 1 tsp ghee/oil, close lid, and cook until completely set.", "timer": {"label": "Spinach Omelette", "sec": 360}}, {"text": "Blend 250 ml PG buttermilk + 1 de-seeded amla + 30 g sattu + 1 tbsp ground flaxseed + 15 g white sesame powder for 30 sec until frothy."}, {"text": "Top steamed moong with chaat masala, roasted jeera, and fresh lemon juice. Eat alongside spinach omelette, PG sabzi, and loaded chaas."}], "tip": "If you measured 70 g moong AFTER soaking instead of dry weight, subtract ~150 kcal and ~10 g protein from today's total."}, {"id": "thu-ev", "type": "Evening Final Meal", "time": "6:45–7:30 PM", "title": "Office Sprouts + Watermelon Bowl", "calories": 200, "protein": 10, "fibre": 7, "photo": "https://www.indianhealthyrecipes.com/wp-content/uploads/2022/04/sprouts-salad.jpg", "fallbackEmoji": "🍉", "fallbackBg": "linear-gradient(135deg,#FECDD3,#E11D48)", "appliances": ["No-Cook (Office)"], "ingredients": ["~100 g sprouts (lightly steamed if offered)", "~250–300 g diced watermelon bowl (or juice)"], "steps": [{"text": "Eat sprouts + watermelon between 6:45 PM and 7:30 PM."}, {"text": "No food or caloric drinks after 7:30 PM."}], "tip": "High-fibre Thursday! Keep water intake steady (~3.5–4 L today) so digestion stays light overnight."}, {"id": "thu-nt", "type": "Night Routine", "time": "Before Bed", "title": "Soak 15 g Almonds for Friday", "calories": 0, "protein": 0, "fibre": 0, "photo": "https://assets.heartfoundation.org.nz/images/nutrition/page-heros/nuts-and-seeds-hero.webp?mtime=1669000908", "fallbackEmoji": "🌙", "fallbackBg": "linear-gradient(135deg,#C7D2FE,#4338CA)", "appliances": ["No-Cook (Prep)"], "ingredients": ["15 g raw almonds (Friday morning shake)"], "steps": [{"text": "Soak 15 g almonds in a covered cup of drinking water."}, {"text": "Confirm your Friday oat-chana dry mix (35 g oats + 25 g roasted chana) is ready in a dry jar."}], "tip": "No moong soak needed Thursday night — Friday lunch uses roasted chana & rolled oats."}]}, {"id": "fri", "short": "Fri", "name": "Friday", "tagline": "PG Rajma Morning + Oat-Chana Dhokla Cups + Jeera Amla Chaas", "ownEggs": 4, "pgEggs": 0, "totalEggs": 4, "calories": 1457, "protein": 72, "fibre": 34, "note": "Count check: 4 own eggs total today (2 AM + 2 Lunch — no PG egg on Fri). Toggle milk in Friday morning below if desired.", "isWeekend": false, "hasBoostToggle": true, "boostData": {"label": "Use 250 ml Toned Milk in Friday AM Shake (instead of water)", "addCalories": 145, "addProtein": 8, "addFibre": 0}, "slots": [{"id": "fri-am", "type": "Morning", "time": "7:30–8:30 AM", "title": "2 Eggs + PG Kidney Beans (Rajma) + Sattu Banana Shake", "calories": 673, "protein": 35, "fibre": 16, "photo": "https://www.indianhealthyrecipes.com/wp-content/uploads/2022/05/rajma-recipe-rajma-masala.jpg", "fallbackEmoji": "🫘", "fallbackBg": "linear-gradient(135deg,#FECACA,#991B1B)", "secondaryPhoto": "https://www.eatingbirdfood.com/wp-content/uploads/2023/02/banana-almond-butter-smoothie-hero.jpg", "appliances": ["Egg Boiler", "Blender", "PG Meal"], "ingredients": ["2 own whole eggs (boiled or omelette)", "Morning PG sabzi — kidney beans / rajma (~120 g cooked bowl)", "1 banana + 30 g sattu + 15 g soaked almonds + 15 g pumpkin seeds", "~250 ml drinking water (or optional 250 ml toned milk — toggle above!)"], "steps": [{"text": "Boil 2 own eggs (~10 min) and peel, seasoning lightly with iodised salt and pepper.", "timer": {"label": "Hard-Boil Eggs", "sec": 600}}, {"text": "Drain the 15 g soaked almonds from Thursday night."}, {"text": "Blend soaked almonds + 15 g pumpkin seeds + ~250 ml water (or toned milk) for 45 sec, then add 30 g sattu + 1 banana and blend 25 sec."}, {"text": "Serve boiled eggs alongside your bowl of morning PG rajma sabzi and sattu banana shake."}], "tip": "Squeeze fresh lemon over the PG rajma — boosts iron uptake from kidney beans!"}, {"id": "fri-lu", "type": "Lunch", "time": "12:30–1:30 PM", "title": "Oat-Chana 'Dhokla' Cups / Omelette + Jeera Amla Chaas", "calories": 584, "protein": 27, "fibre": 12, "photo": "https://www.indianveggiedelight.com/wp-content/uploads/2022/12/moong-dal-chilla-featured.jpg", "fallbackEmoji": "🧁", "fallbackBg": "linear-gradient(135deg,#FEF08A,#CA8A04)", "secondaryPhoto": "https://www.indianveggiedelight.com/wp-content/uploads/2023/01/masala-chaas-featured.jpg", "appliances": ["Mini Omelette Maker", "Blender"], "ingredients": ["35 g rolled oats + 25 g roasted chana (dalia), pulsed dry together", "2 whole eggs (own)", "1 tsp ghee/oil + 2–3 tbsp PG buttermilk (for batter)", "Ginger, green chilli, turmeric & pinch of iodised salt", "PG daily sabzi (~150 g cooked)", "250 ml PG buttermilk + 1 fresh amla (de-seeded) + ½ tsp roasted cumin powder"], "steps": [{"text": "If not pre-mixed Sunday, dry-pulse 35 g rolled oats + 25 g roasted chana into a coarse flour."}, {"text": "Add 2 whole eggs + 2–3 tbsp PG buttermilk + grated ginger, green chilli, pinch turmeric & iodised salt. Mix/blend to a thick spoonable batter (let rest 2 min so oats absorb liquid)."}, {"text": "Grease mini omelette maker (or small steel cups in egg boiler steamer!) with 1 tsp ghee/oil. Cook covered until puffy, firm, and cooked through inside.", "timer": {"label": "Dhokla / Oat Cups", "sec": 450}}, {"text": "Blend 250 ml PG buttermilk + 1 de-seeded amla + ½ tsp roasted cumin powder for 25 sec."}, {"text": "Serve warm with PG sabzi and cooling jeera-amla chaas."}], "tip": "Want softer steamed 'dhokla' texture instead of a browned omelette? Pour batter into greased small steel bowls and steam inside your egg boiler steamer for 8–10 minutes."}, {"id": "fri-ev", "type": "Evening Final Meal", "time": "6:45–7:30 PM", "title": "Office Sprouts + Watermelon Bowl", "calories": 200, "protein": 10, "fibre": 7, "photo": "https://www.indianhealthyrecipes.com/wp-content/uploads/2022/04/sprouts-salad.jpg", "fallbackEmoji": "🍉", "fallbackBg": "linear-gradient(135deg,#FECDD3,#E11D48)", "appliances": ["No-Cook (Office)"], "ingredients": ["~100 g sprouts (lightly steamed if offered)", "~250–300 g diced watermelon bowl (or juice)"], "steps": [{"text": "Finish sprouts + watermelon bowl between 6:45 PM and 7:30 PM."}, {"text": "Enjoy your smell-free weekday wrap-up — water or unsweetened tea only after 7:30 PM."}], "tip": "Weekend check tonight: confirm whether you're opening canned sardines in brine or eating fresh oily fish outside on Saturday & Sunday."}, {"id": "fri-nt", "type": "Night Routine", "time": "Evening Reset", "title": "Wash Jars & Check Weekend Fish", "calories": 0, "protein": 0, "fibre": 0, "photo": "https://organicmandya.com/cdn/shop/files/Amla_800x.jpg?v=1757075827", "fallbackEmoji": "🧼", "fallbackBg": "linear-gradient(135deg,#D9F99D,#4D7C0F)", "appliances": ["Prep"], "ingredients": ["Dry jars, egg tray check & 2 sardine tins (optional)"], "steps": [{"text": "Count remaining eggs, oats, sattu, and seeds to plan Sunday's restock."}, {"text": "Confirm your Saturday/Sunday sardine cans (or plan fresh bangda/mathi outside)."}], "tip": "Eating 2 small tins of sardines (or ~200 g fresh oily fish) across the weekend covers your weekly EPA/DHA omega-3 goal!"}]}, {"id": "sat", "short": "Sat", "name": "Saturday", "tagline": "Optional Weekend Template • Sardine Lunch (Omega-3 & Vit D)", "ownEggs": 2, "pgEggs": 0, "totalEggs": 2, "calories": 1480, "protein": 74, "fibre": 26, "note": "Unconfirmed weekend template — swap in PG weekend meals freely or replace canned sardines with ~100–120 g fresh oily fish (bangda/mathi) outside.", "isWeekend": true, "slots": [{"id": "sat-am", "type": "Morning", "time": "7:30–8:30 AM", "title": "Flexible Weekend Breakfast (Oats or Eggs + Banana)", "calories": 520, "protein": 21, "fibre": 10, "photo": "https://healthiersteps.com/wp-content/uploads/2016/01/vegan-banana-oatmeal.jpg", "fallbackEmoji": "🥣", "fallbackBg": "linear-gradient(135deg,#FEF3C7,#D97706)", "appliances": ["Egg Boiler", "Blender"], "ingredients": ["50 g rolled oats + 250 ml toned milk + 1 banana (OR 2 boiled eggs + PG weekend breakfast)", "Optional: 15 g almonds + 15 g pumpkin seeds"], "steps": [{"text": "Eat light, flexible PG breakfast + 2 eggs, or soak 50 g oats in 250 ml milk with banana and leftover seeds."}], "tip": "No office schedule today — just keep breakfast consistent around 7:30–9:00 AM."}, {"id": "sat-lu", "type": "Lunch (PG)", "time": "12:30–1:30 PM", "title": "1 Can Sardines in Brine — 5-Step Masala Mash", "calories": 420, "protein": 31, "fibre": 6, "photo": "https://onolicioushawaii.com/wp-content/uploads/2023/07/sardine-salad-3.jpg", "fallbackEmoji": "🐟", "fallbackBg": "linear-gradient(135deg,#BAE6FD,#0369A1)", "appliances": ["No-Cook (PG)"], "ingredients": ["1 pull-tab can sardines in brine (~100–120 g drained fish)", "Juice of ½ fresh lemon", "Finely chopped onion + tomato + green chilli + fresh coriander + black pepper", "Side: sliced cucumber + PG sabzi / steamed sweet potato"], "steps": [{"text": "Check the tin first — skip any bulging, leaking, rusted, or badly dented cans. Peel tab away from you near a sink and drain the salty brine straight out."}, {"text": "Give the fish a quick, gentle rinse under cool drinking water to cut extra surface salt."}, {"text": "Drop sardines into a bowl and fork-mash bones included! Canning pressure-cooks the tiny spines soft so they're edible and packed with calcium (~679 mg/100 g).", "timer": {"label": "2-Min Mash & Toss", "sec": 120}}, {"text": "Mask fishiness by tossing generously with ½ lemon juice, chopped onion, tomato, green chilli, coriander & black pepper (taste before adding any salt!)."}, {"text": "SMELL-PROOF CLEANUP: Rinse empty tin immediately with water + drop of soap, tie inside a small bag/paper, and toss straight into an outside/common dustbin. Rub squeezed lemon peel on fingers to clear odor."}], "tip": "Dislike eating it from a tin? Eat ~100–120 g fresh grilled/steamed mackerel (bangda) or fresh sardines (mathi) at a local restaurant instead."}, {"id": "sat-ev", "type": "Early Evening", "time": "5:30–7:15 PM", "title": "Light Wind-Up (Before 7:30 PM Cutoff)", "calories": 540, "protein": 22, "fibre": 10, "photo": "https://www.indianveggiedelight.com/wp-content/uploads/2023/01/masala-chaas-featured.jpg", "fallbackEmoji": "🥤", "fallbackBg": "linear-gradient(135deg,#FDE68A,#D97706)", "appliances": ["Egg Boiler", "Blender"], "ingredients": ["2 boiled eggs (or PG snack) + 1 banana + 1 fresh amla", "30 g sattu in 250 ml PG buttermilk (or curd)", "Optional: sliced cucumber/carrot + lemon"], "steps": [{"text": "Finish your final weekend meal cleanly before 7:30 PM — stick to plain water afterward."}], "tip": "Keep your 15 km walk going today and catch 15–20 min of midday sunlight for Vitamin D."}]}, {"id": "sun", "short": "Sun", "name": "Sunday", "tagline": "Optional Sardine Lunch + Weekly Zero-Stove Dry Prep", "ownEggs": 2, "pgEggs": 0, "totalEggs": 2, "calories": 1480, "protein": 74, "fibre": 26, "note": "Unconfirmed weekend template + your Sunday 20-minute dry blender prep sets up all of Mon–Fri effortlessly.", "isWeekend": true, "slots": [{"id": "sun-am", "type": "Morning", "time": "7:30–8:30 AM", "title": "Flexible Weekend Breakfast + Midday Sun", "calories": 520, "protein": 21, "fibre": 10, "photo": "https://thefoodpornographer.com/wp-content/uploads/2010/04/4526172182.jpg", "fallbackEmoji": "☀️", "fallbackBg": "linear-gradient(135deg,#FEF08A,#EA580C)", "appliances": ["Egg Boiler"], "ingredients": ["2 boiled eggs + 1 banana + toned milk / PG breakfast", "15–20 min midday sunlight on exposed arms/face (Vitamin D)"], "steps": [{"text": "Enjoy a relaxed morning meal. Aim for 15–20 min of direct midday sunlight outdoors if your weekday walks are early/late."}], "tip": "Food alone won't reliably clear 600 IU Vitamin D daily — outdoor sunlight matters!"}, {"id": "sun-lu", "type": "Lunch (PG)", "time": "12:30–1:30 PM", "title": "1 Can Sardines in Brine — Masala Mash", "calories": 420, "protein": 31, "fibre": 6, "photo": "https://onolicioushawaii.com/wp-content/uploads/2023/07/sardine-salad-3.jpg", "fallbackEmoji": "🐟", "fallbackBg": "linear-gradient(135deg,#BAE6FD,#0369A1)", "appliances": ["No-Cook (PG)"], "ingredients": ["1 pull-tab can sardines in brine (~100–120 g drained fish)", "½ lemon + chopped onion + tomato + green chilli + coriander + pepper", "Side: cucumber/tomato salad + PG sabzi"], "steps": [{"text": "Drain brine, rinse gently, fork-mash bones included, and toss with lemon, onion, tomato, green chilli, coriander & pepper."}, {"text": "Rinse empty tin immediately, bag/wrap, and discard in an outside/common dustbin."}], "tip": "Leftover canned fish safety: transfer to a clean covered container and chill within 2 hours at ≤4°C; use promptly (best within 1 day)."}, {"id": "sun-ev", "type": "Prep & Wind-Up", "time": "5:30–7:15 PM", "title": "Light Wind-Up + Sunday Night Soak for Monday", "calories": 540, "protein": 22, "fibre": 10, "photo": "https://organicmandya.com/cdn/shop/files/Amla_800x.jpg?v=1757075827", "fallbackEmoji": "📋", "fallbackBg": "linear-gradient(135deg,#BBF7D0,#166534)", "appliances": ["Blender (Dry Batch)"], "ingredients": ["2 eggs + banana + sattu buttermilk before 7:30 PM", "Check the 'Sunday Prep' tab for your full 20-minute batch checklist!", "Sunday Night Soak: 15 g raw almonds for Monday morning"], "steps": [{"text": "Do your 20-minute dry blender batch BEFORE washing the jar (see the Sunday Prep tab)."}, {"text": "Finish eating before 7:30 PM, then soak Monday's 15 g almonds in a covered cup of water."}], "tip": "Pre-packing 5 morning nut/seed pouches on Sunday eliminates morning weighing all week."}]}], "sundayPrep": [{"cat": "Dry Blender Batch (Do While Jar Is Bone-Dry)", "id": "p1", "title": "Dry-grind flaxseeds into an airtight jar", "detail": "Pulse ~50 g whole flaxseeds coarse (~14 g / 2 tbsp used Tue & Thu lunches). Store sealed in a cool dry spot."}, {"cat": "Dry Blender Batch (Do While Jar Is Bone-Dry)", "id": "p2", "title": "Dry-grind white sesame seeds (til)", "detail": "Pulse 30–50 g roasted white sesame briefly (don't over-blend into paste!). Used 15 g Tue L + 15 g Thu L."}, {"cat": "Dry Blender Batch (Do While Jar Is Bone-Dry)", "id": "p3", "title": "Pulse 25 g rolled oats for Monday lunch", "detail": "From your SINGLE pack of rolled oats! If jar is too wide for 25 g dry, just blend wet with Monday's 2 eggs."}, {"cat": "Dry Blender Batch (Do While Jar Is Bone-Dry)", "id": "p4", "title": "Pre-mix Friday's oat-chana 'dhokla' dry base", "detail": "Pulse 35 g rolled oats + 25 g roasted chana (dalia) together and store in a dry jar for Friday lunch."}, {"cat": "Dry Pre-Portioning (Saves 10 min Every Morning)", "id": "p5", "title": "Pack 5 morning almond + pumpkin seed pouches", "detail": "Mon: 15g+25g | Tue: 30g+20g | Wed: 10g+10g | Thu: 15g+15g | Fri: 15g+15g."}, {"cat": "Dry Pre-Portioning (Saves 10 min Every Morning)", "id": "p6", "title": "Pack 2 green moong soak pouches", "detail": "Tue L pouch: 45 g dry moong | Thu L pouch: 70 g dry moong (use ~25–30 g dry if measuring 70 g post-soak)."}, {"cat": "Dry Pre-Portioning (Saves 10 min Every Morning)", "id": "p7", "title": "Pack 2 sesame + flax shake pouches (Tue & Thu L)", "detail": "15 g white sesame powder + 1 tbsp (~7 g) ground flaxseed each — dump straight into amla buttermilk!"}, {"cat": "Dry Pre-Portioning (Saves 10 min Every Morning)", "id": "p8", "title": "Measure 4 sattu scoops (optional)", "detail": "Mon L: 35 g | Tue AM: 35 g | Thu L: 30 g | Fri AM: 30 g (total 130 g)."}, {"cat": "Produce, Appliances & Storage", "id": "p9", "title": "Wash & dry spinach, coriander, mint & amlas", "detail": "Pat completely dry and wrap leafy herbs in dry tissue inside a box so they stay crisp through Thursday."}, {"cat": "Produce, Appliances & Storage", "id": "p10", "title": "Optional (with fridge): slice & steam 240 g sweet potato", "detail": "120 g Tue AM + 120 g Wed L. Chill cooked food within 2 hrs at ≤4°C."}, {"cat": "Produce, Appliances & Storage", "id": "p11", "title": "Stage appliance station & iodised salt", "detail": "Place egg boiler, mini omelette maker, blender, ghee/oil, roasted jeera, black pepper, and packed iodised white salt together."}, {"cat": "Sunday Night (Before Bed)", "id": "p12", "title": "Soak Monday's 15 g almonds", "detail": "Cover with drinking water + lid. Set 2 eggs, 25 g pumpkin seeds, 1 banana & clean blender jar beside it."}], "grocery": [{"id": "g1", "cat": "Eggs & Dairy", "item": "Whole eggs (Mon–Fri: 15 own if using 3 PG eggs, else 18)", "qty": "20–24 pack (30 tray w/ wknd)", "opt": false}, {"id": "g2", "cat": "Eggs & Dairy", "item": "Toned milk (own — Mon & Thu AM; +250 ml optional Fri)", "qty": "500–750 ml (+ PG milk Tue/Wed)", "opt": false}, {"id": "g3", "cat": "Eggs & Dairy", "item": "PG buttermilk (chaas)", "qty": "1,250 ml (free all-day at PG)", "opt": false}, {"id": "g4", "cat": "Weekend Fish (Optional)", "item": "Canned sardines in brine (Sat & Sun PG lunches)", "qty": "2 pull-tab tins (125–200 g)", "opt": true}, {"id": "g5", "cat": "Fresh Produce", "item": "Bananas (1 daily Mon–Fri AM)", "qty": "5 medium (7–8 w/ wknd)", "opt": false}, {"id": "g6", "cat": "Fresh Produce", "item": "Fresh amla / Indian gooseberry (1 daily Mon–Fri L)", "qty": "5–6 pcs (~250–300 g)", "opt": false}, {"id": "g7", "cat": "Fresh Produce", "item": "Sweet potato (orange-fleshed preferred — Tue AM + Wed L)", "qty": "240–300 g (1–2 medium)", "opt": false}, {"id": "g8", "cat": "Fresh Produce", "item": "Green peas (Mon L steamed)", "qty": "75 g shelled (~150 g pods)", "opt": false}, {"id": "g9", "cat": "Fresh Produce", "item": "Spinach / palak (Thu L omelette)", "qty": "75 g (1 small bunch)", "opt": false}, {"id": "g10", "cat": "Fresh Produce", "item": "Onions, tomatoes, green chillies & coriander (omelettes/sardines)", "qty": "250 g onion + 250 g tomato + small bunch", "opt": false}, {"id": "g11", "cat": "Fresh Produce", "item": "Lemons (iron absorption & sardine mash) + ginger", "qty": "3–4 lemons + 30 g ginger", "opt": false}, {"id": "g12", "cat": "Fresh Produce", "item": "Raw carrots (optional Vitamin A tip on Mon/Fri)", "qty": "2 medium (~150 g)", "opt": false}, {"id": "g13", "cat": "Dry Staples", "item": "Plain rolled oats (SINGLE PACK ONLY — no oat flour!)", "qty": "120 g used (500 g or 1 kg pack)", "opt": false}, {"id": "g14", "cat": "Dry Staples", "item": "Whole green moong (sabut) — Tue L 45 g + Thu L 70 g dry", "qty": "115 g used (250–500 g pack)", "opt": false}, {"id": "g15", "cat": "Dry Staples", "item": "Plain roasted chana sattu (check label: pure chana)", "qty": "130 g used (200–500 g pack)", "opt": false}, {"id": "g16", "cat": "Dry Staples", "item": "Roasted chana / dalia (Fri L pulsed w/ oats)", "qty": "25 g used (200 g pack)", "opt": false}, {"id": "g17", "cat": "Nuts & Seeds", "item": "Raw almonds (Mon–Fri AM shakes)", "qty": "85 g used (100 g pack)", "opt": false}, {"id": "g18", "cat": "Nuts & Seeds", "item": "Raw pumpkin seeds (Mon–Fri AM shakes)", "qty": "85 g used (100 g pack)", "opt": false}, {"id": "g19", "cat": "Nuts & Seeds", "item": "White sesame seeds / til (Tue & Thu L chaas)", "qty": "30 g used (100 g pack)", "opt": false}, {"id": "g20", "cat": "Nuts & Seeds", "item": "Whole flaxseeds (ground dry — Tue & Thu L chaas)", "qty": "14 g used (100 g pack)", "opt": false}, {"id": "g21", "cat": "Fats & Spices", "item": "Ghee or cooking oil (omelette maker greasing)", "qty": "4–5 tsp (~25 ml)", "opt": false}, {"id": "g22", "cat": "Fats & Spices", "item": "Packed iodised white salt (≤5 g/day total)", "qty": "1 sealed pack", "opt": false}, {"id": "g23", "cat": "Fats & Spices", "item": "Roasted cumin (jeera) powder, turmeric, black pepper, chaat masala", "qty": "Small packs (already stocked?)", "opt": false}], "photos": {"idli": "https://hebbarskitchen.com/wp-content/uploads/2025/07/Idli-Sambar-Recipe-Hotel-Style-Tiffin-Sambar-2-scaled.jpeg", "dosa": "https://www.indianveggiedelight.com/wp-content/uploads/2023/05/masala-dosa.jpg", "omelette": "https://www.lisashealthykitchen.com/wp-content/uploads/Cottage-Cheese-Omelette.jpg", "sweet_potato": "https://onolicioushawaii.com/wp-content/uploads/2024/08/steamed-sweet-potatoes-1.jpg", "moong_chilla": "https://www.indianveggiedelight.com/wp-content/uploads/2022/12/moong-dal-chilla-featured.jpg", "chaas": "https://www.indianveggiedelight.com/wp-content/uploads/2023/01/masala-chaas-featured.jpg", "mint_chaas": "https://www.spiceupthecurry.com/wp-content/uploads/2022/03/mint-chaas-1.jpg", "sprouts": "https://www.indianhealthyrecipes.com/wp-content/uploads/2022/04/sprouts-salad.jpg", "watermelon": "https://www.gettystewart.com/wp-content/uploads/2015/07/bowl-of-cubed-watermelon-sq.jpg", "oats_bowl": "https://healthiersteps.com/wp-content/uploads/2016/01/vegan-banana-oatmeal.jpg", "boiled_eggs": "https://thefoodpornographer.com/wp-content/uploads/2010/04/4526172182.jpg", "peas": "https://everydaynourishingfoods.com/wp-content/uploads/2026/01/indian-spiced-green-peas-served-bowl-featured-image.jpeg", "banana_shake": "https://www.eatingbirdfood.com/wp-content/uploads/2023/02/banana-almond-butter-smoothie-hero.jpg", "rajma": "https://www.indianhealthyrecipes.com/wp-content/uploads/2022/05/rajma-recipe-rajma-masala.jpg", "sardines": "https://onolicioushawaii.com/wp-content/uploads/2023/07/sardine-salad-3.jpg", "amla": "https://organicmandya.com/cdn/shop/files/Amla_800x.jpg?v=1757075827", "seeds": "https://assets.heartfoundation.org.nz/images/nutrition/page-heros/nuts-and-seeds-hero.webp?mtime=1669000908"}};
+
+(function() {
+  const DATA = window.PLAN_DATA;
+  const STORE_KEY = 'pg_meal_plan_v1';
+  const defaultState = {
+    theme: 'light',
+    selectedDay: null,
+    checkedMeals: {},
+    water: {},
+    walk: {},
+    sun: {},
+    prep: {},
+    grocery: {},
+    boosts: { wed: false, fri: false },
+    includeWeekendFish: true,
+    chartMetric: 'calories'
+  };
+
+  let state = loadState();
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORE_KEY);
+      if (!raw) return structuredClone(defaultState);
+      return Object.assign(structuredClone(defaultState), JSON.parse(raw));
+    } catch (e) {
+      return structuredClone(defaultState);
+    }
+  }
+  function saveState() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  const dayMap = ['sun','mon','tue','wed','thu','fri','sat'];
+  const todayId = dayMap[new Date().getDay()];
+  if (!state.selectedDay) state.selectedDay = todayId;
+
+  // Theme
+  function applyTheme() {
+    document.documentElement.setAttribute('data-theme', state.theme);
+    document.getElementById('themeBtn').innerHTML = state.theme === 'dark' ? '☀️ <span class="hide-sm">Light</span>' : '🌙 <span class="hide-sm">Dark</span>';
+  }
+  applyTheme();
+  document.getElementById('themeBtn').addEventListener('click', () => {
+    state.theme = state.theme === 'dark' ? 'light' : 'dark';
+    applyTheme(); saveState();
+  });
+  document.getElementById('printBtn').addEventListener('click', () => window.print());
+
+  // Toast
+  let toastT;
+  function toast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastT);
+    toastT = setTimeout(() => el.classList.remove('show'), 2200);
+  }
+
+  // Navigation
+  function switchView(view) {
+    document.querySelectorAll('.nav-tab[data-view]').forEach(b => b.classList.toggle('active', b.dataset.view === view));
+    document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + view));
+    if (view === 'analytics') renderChart();
+  }
+  document.querySelectorAll('.nav-tab[data-view]').forEach(btn => {
+    btn.addEventListener('click', () => switchView(btn.dataset.view));
+  });
+
+  // Live Clock & Eating Window
+  function updateLiveWindow() {
+    const now = new Date();
+    const hh = String(now.getHours()).padStart(2,'0');
+    const mm = String(now.getMinutes()).padStart(2,'0');
+    document.getElementById('liveClock').textContent = hh + ':' + mm + ' local';
+
+    const secsNow = now.getHours()*3600 + now.getMinutes()*60 + now.getSeconds();
+    const windows = [
+      { start: 0, end: 7*3600+30*60, title: 'Overnight Fast — Water Only', sub: 'Morning meal opens at 7:30 AM' },
+      { start: 7*3600+30*60, end: 8*3600+30*60, title: 'Morning Meal Window', sub: 'Finish breakfast by 8:30 AM' },
+      { start: 8*3600+30*60, end: 12*3600+30*60, title: 'Hydration & Focus', sub: 'Lunch opens at 12:30 PM' },
+      { start: 12*3600+30*60, end: 13*3600+30*60, title: 'Main Lunch Window', sub: 'Eggs/moong + PG sabzi + amla chaas' },
+      { start: 13*3600+30*60, end: 18*3600+45*60, title: 'Afternoon — Water / Tea', sub: 'Office snacks (final meal) at 6:45 PM' },
+      { start: 18*3600+45*60, end: 19*3600+30*60, title: 'Final Meal: Office Snacks!', sub: 'Sprouts & watermelon — stop at 7:30 PM' },
+      { start: 19*3600+30*60, end: 24*3600, title: 'Fasting Window Active', sub: 'Plain water or unsweetened tea until 7:30 AM' }
+    ];
+    let cur = windows[0];
+    for (const w of windows) if (secsNow >= w.start && secsNow < w.end) { cur = w; break; }
+    let rem = cur.end - secsNow;
+    if (secsNow >= 19*3600+30*60) rem = (24*3600 - secsNow) + (7*3600+30*60);
+    const ch = String(Math.floor(rem/3600)).padStart(2,'0');
+    const cm = String(Math.floor((rem%3600)/60)).padStart(2,'0');
+    const cs = String(rem%60).padStart(2,'0');
+    document.getElementById('windowStatus').textContent = cur.title;
+    document.getElementById('windowSub').textContent = cur.sub;
+    document.getElementById('windowCountdown').textContent = ch + ':' + cm + ':' + cs;
+  }
+  updateLiveWindow();
+  setInterval(updateLiveWindow, 1000);
+
+  // Image helper with clean fallback
+  function mediaHTML(slot) {
+    const escTitle = (slot.title || '').replace(/"/g,'&quot;');
+    const fbStyle = slot.fallbackBg || 'linear-gradient(135deg,#1F4D3A,#2E7D5B)';
+    const emo = slot.fallbackEmoji || '🍽️';
+    return `
+      <div class="meal-media">
+        <img src="${slot.photo}" alt="${escTitle}" loading="lazy" referrerpolicy="no-referrer"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+        <div class="img-fallback" style="display:none;background:${fbStyle};">
+          <span class="emo">${emo}</span>
+          <span>${slot.type}</span>
+        </div>
+        <span class="slot-badge">${slot.type}</span>
+        <span class="time-badge">${slot.time}</span>
+        ${slot.secondaryPhoto ? `<img class="sec-thumb" src="${slot.secondaryPhoto}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';" />` : ''}
+      </div>`;
+  }
+
+  function getDayObj(id) { return DATA.days.find(d => d.id === id) || DATA.days[0]; }
+
+  function updateProgressRing() {
+    const d = getDayObj(state.selectedDay);
+    const total = d.slots.length;
+    const done = d.slots.filter(s => !!state.checkedMeals[s.id]).length;
+    const pct = total ? done / total : 0;
+    const circ = 2 * Math.PI * 20;
+    document.getElementById('progressRing').setAttribute('stroke-dashoffset', String(circ * (1 - pct)));
+    document.getElementById('progressText').textContent = `${done} / ${total} completed`;
+    document.getElementById('progressDayLabel').textContent = d.name + (d.id === todayId ? ' (Today)' : '');
+  }
+
+  function renderDayStrip() {
+    const strip = document.getElementById('dayStrip');
+    strip.innerHTML = DATA.days.map(d => {
+      const done = d.slots.filter(s => state.checkedMeals[s.id]).length === d.slots.length;
+      const cls = ['day-btn'];
+      if (d.id === state.selectedDay) cls.push('active');
+      if (d.id === todayId) cls.push('today');
+      return `<button class="${cls.join(' ')}" data-day="${d.id}">
+        ${done ? '<span class="d-badge" style="background:#4ADE80;"></span>' : ''}
+        <span class="d-short">${d.short}</span>
+        <span class="d-meta">${d.isWeekend ? 'Optional' : d.calories + ' cal'}</span>
+      </button>`;
+    }).join('');
+    strip.querySelectorAll('.day-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.selectedDay = btn.dataset.day;
+        saveState();
+        renderDayStrip();
+        renderDayContent();
+      });
+    });
+  }
+
+  function renderDayContent() {
+    const d = getDayObj(state.selectedDay);
+    const boosted = !!(d.hasBoostToggle && state.boosts[d.id]);
+    const kcal = d.calories + (boosted ? d.boostData.addCalories : 0);
+    const prot = d.protein + (boosted ? d.boostData.addProtein : 0);
+    const fib = d.fibre + (boosted ? d.boostData.addFibre : 0);
+    const waterCount = state.water[d.id] || 0;
+    const walked = !!state.walk[d.id];
+    const sunny = !!state.sun[d.id];
+
+    const glassesHTML = Array.from({length: 16}, (_, i) => {
+      const filled = i < waterCount;
+      return `<button class="glass-dot ${filled ? 'filled' : ''}" data-glass="${i+1}" title="${(i+1)*250} ml">${i+1}</button>`;
+    }).join('');
+
+    const html = `
+      <div class="day-header">
+        <div>
+          <h2>${d.name} — ${d.isWeekend ? 'Weekend Sardines' : 'Weekday Plan'}</h2>
+          <p>${d.tagline}</p>
+        </div>
+        <button class="btn-ghost" id="resetDayBtn">↺ Reset ${d.short} Checks</button>
+      </div>
+
+      <div class="macro-grid">
+        <div class="macro-card"><div class="m-label">Est. Calories</div><div class="m-val">~${kcal.toLocaleString()}</div><div class="m-sub">kcal ${boosted ? '(boosted)' : 'approx.'}</div></div>
+        <div class="macro-card"><div class="m-label">Est. Protein</div><div class="m-val">~${prot} g</div><div class="m-sub">${(prot/73).toFixed(2)} g/kg at 73 kg</div></div>
+        <div class="macro-card"><div class="m-label">Est. Fibre</div><div class="m-val">~${fib} g</div><div class="m-sub">daily target ~30–40 g</div></div>
+        <div class="macro-card"><div class="m-label">Eggs Used</div><div class="m-val">${d.totalEggs} total</div><div class="m-sub">${d.ownEggs} own${d.pgEggs ? ' + ' + d.pgEggs + ' PG' : ''}</div></div>
+      </div>
+
+      <div class="banner ${d.isWeekend ? 'info' : ''}">
+        <span>${d.isWeekend ? '🐟 ' : '💡 '}${d.note}</span>
+        ${d.hasBoostToggle ? `<button class="toggle-btn ${boosted ? 'on' : ''}" id="boostToggle">${boosted ? '✓ ' : '+ '}${d.boostData.label}</button>` : ''}
+      </div>
+
+      <div class="habits-bar">
+        <div class="habit-card">
+          <div class="habit-title"><span>💧 Water Tracker (250 ml × 16 = 4 L)</span><span style="color:var(--info);">${(waterCount*0.25).toFixed(2)} L</span></div>
+          <div class="glasses" id="glassesRow">${glassesHTML}</div>
+        </div>
+        <div class="habit-card">
+          <div class="habit-title"><span>🚶 15 km Daily Walk</span></div>
+          <button class="habit-check" id="walkBtn">
+            <span class="chk-box ${walked ? 'checked' : ''}">✓</span>
+            <span style="font-size:0.84rem;color:var(--text-muted);">${walked ? 'Completed today!' : 'Tap when walk is done'}</span>
+          </button>
+        </div>
+        <div class="habit-card">
+          <div class="habit-title"><span>☀️ Midday Sun (Vit D)</span></div>
+          <button class="habit-check" id="sunBtn">
+            <span class="chk-box ${sunny ? 'checked' : ''}">✓</span>
+            <span style="font-size:0.84rem;color:var(--text-muted);">${sunny ? '15–20 min logged!' : 'Log 15–20 min sun'}</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="meal-list">
+        ${d.slots.map((s, idx) => {
+          const isDone = !!state.checkedMeals[s.id];
+          const appTags = (s.appliances || []).map(a => `<span class="tag">${a}</span>`).join('');
+          const macros = s.calories > 0 ? `
+            <span class="tag kcal">~${s.calories} kcal</span>
+            <span class="tag prot">~${s.protein} g P</span>
+            <span class="tag fib">~${s.fibre} g F</span>` : `<span class="tag prot">Overnight Prep</span>`;
+          const stepsHTML = s.steps.map(st => `
+            <li>
+              <div>
+                ${st.text}
+                ${st.timer ? `<br><button class="timer-inline" data-tlabel="${st.timer.label}" data-tsec="${st.timer.sec}">⏱️ Start ${Math.round(st.timer.sec/60)} min Timer</button>` : ''}
+              </div>
+            </li>`).join('');
+          return `
+            <article class="meal-card ${isDone ? 'done' : ''}" id="card-${s.id}">
+              <div class="meal-grid">
+                ${mediaHTML(s)}
+                <div class="meal-body">
+                  <div class="meal-top">
+                    <div>
+                      <h3 class="meal-title">${s.title}</h3>
+                      <div class="meal-meta-row">${macros}${appTags}</div>
+                    </div>
+                    <button class="done-btn ${isDone ? 'checked' : ''}" data-toggle-meal="${s.id}">
+                      ${isDone ? '✓ Done' : 'Mark Done'}
+                    </button>
+                  </div>
+                  <ul class="ing-grid">
+                    ${s.ingredients.map(ig => `<li>${ig}</li>`).join('')}
+                  </ul>
+                  <div>
+                    <button class="steps-toggle" data-acc="${s.id}">
+                      <span>Step-by-Step Zero-Stove Instructions (${s.steps.length} steps)</span>
+                      <span>${idx === 0 ? '▲' : '▼'}</span>
+                    </button>
+                    <div class="steps-wrap ${idx === 0 ? 'open' : ''}" id="steps-${s.id}">
+                      <ol class="step-list">${stepsHTML}</ol>
+                      ${s.tip ? `<div class="meal-tip"><strong>Pro Tip:</strong> ${s.tip}</div>` : ''}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>`;
+        }).join('')}
+      </div>
+    `;
+    const wrap = document.getElementById('dayContent');
+    wrap.innerHTML = html;
+
+    // Bindings
+    document.getElementById('resetDayBtn').addEventListener('click', () => {
+      d.slots.forEach(s => delete state.checkedMeals[s.id]);
+      state.water[d.id] = 0; state.walk[d.id] = false; state.sun[d.id] = false;
+      saveState(); renderDayStrip(); renderDayContent(); toast('Reset ' + d.name);
+    });
+    const bt = document.getElementById('boostToggle');
+    if (bt) bt.addEventListener('click', () => {
+      state.boosts[d.id] = !state.boosts[d.id];
+      saveState(); renderDayContent();
+    });
+    wrap.querySelectorAll('.glass-dot').forEach(g => g.addEventListener('click', () => {
+      const num = parseInt(g.dataset.glass, 10);
+      state.water[d.id] = (state.water[d.id] === num) ? num - 1 : num;
+      saveState(); renderDayContent();
+    }));
+    document.getElementById('walkBtn').addEventListener('click', () => {
+      state.walk[d.id] = !state.walk[d.id]; saveState(); renderDayContent();
+    });
+    document.getElementById('sunBtn').addEventListener('click', () => {
+      state.sun[d.id] = !state.sun[d.id]; saveState(); renderDayContent();
+    });
+    wrap.querySelectorAll('[data-toggle-meal]').forEach(b => b.addEventListener('click', () => {
+      const id = b.dataset.toggleMeal;
+      state.checkedMeals[id] = !state.checkedMeals[id];
+      saveState(); renderDayStrip(); renderDayContent();
+    }));
+    wrap.querySelectorAll('[data-acc]').forEach(b => b.addEventListener('click', () => {
+      const target = document.getElementById('steps-' + b.dataset.acc);
+      const open = target.classList.toggle('open');
+      b.lastElementChild.textContent = open ? '▲' : '▼';
+    }));
+    wrap.querySelectorAll('.timer-inline').forEach(b => b.addEventListener('click', () => {
+      startTimerPreset(b.dataset.tlabel, parseInt(b.dataset.tsec, 10), true);
+    }));
+    updateProgressRing();
+  }
+
+  // Timer Engine + Web Audio Chime
+  const PRESETS = [
+    { label: 'Soft-Boiled Eggs', sec: 420, note: 'Jammy yolk • egg boiler' },
+    { label: 'Hard-Boiled Eggs', sec: 600, note: 'Firm yolk • egg boiler' },
+    { label: 'Steam Sweet Potato', sec: 720, note: '1 cm slices • steamer tray' },
+    { label: 'Steam Green Peas', sec: 360, note: '75 g fresh/frozen • bowl' },
+    { label: 'Steam Soaked Moong', sec: 600, note: '70 g Thu lunch • bowl' },
+    { label: 'Omelette / Moong Chilla', sec: 360, note: 'Mini omelette maker' },
+    { label: 'Oat-Chana Dhokla Cups', sec: 480, note: 'Steamed or covered maker' },
+    { label: '2-Min Sardine Mash', sec: 120, note: 'Rinse, mash & toss' },
+    { label: 'Post-Snack Walk Wait', sec: 1800, note: '30 min digestion buffer' }
+  ];
+  let tTotal = 600, tRem = 600, tRunning = false, tHandle = null, tName = 'Hard-Boiled Eggs';
+
+  function beep() {
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      [0, 0.25, 0.5].forEach(offset => {
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = 'sine'; o.frequency.value = 660;
+        g.gain.setValueAtTime(0.001, ctx.currentTime + offset);
+        g.gain.exponentialRampToValueAtTime(0.2, ctx.currentTime + offset + 0.04);
+        g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + offset + 0.2);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(ctx.currentTime + offset); o.stop(ctx.currentTime + offset + 0.22);
+      });
+    } catch (e) {}
+  }
+  function fmtSec(s) {
+    const m = String(Math.floor(s/60)).padStart(2,'0');
+    const r = String(s%60).padStart(2,'0');
+    return m + ':' + r;
+  }
+  function paintTimer() {
+    document.getElementById('timerLabel').textContent = tName;
+    document.getElementById('timerDisplay').textContent = fmtSec(tRem);
+    const ft = document.getElementById('floatTimer');
+    document.getElementById('ftLabel').textContent = tName;
+    document.getElementById('ftTime').textContent = fmtSec(tRem);
+    ft.classList.toggle('show', tRunning);
+  }
+  function runTimer() {
+    if (tRunning) return;
+    tRunning = true;
+    paintTimer();
+    tHandle = setInterval(() => {
+      if (tRem > 0) {
+        tRem--; paintTimer();
+      } else {
+        clearInterval(tHandle); tRunning = false; paintTimer();
+        beep(); toast('⏰ Done: ' + tName + '!');
+      }
+    }, 1000);
+  }
+  function startTimerPreset(label, sec, autoStart) {
+    clearInterval(tHandle); tRunning = false;
+    tName = label; tTotal = sec; tRem = sec;
+    paintTimer();
+    if (autoStart) { runTimer(); toast('⏱️ Started: ' + label); }
+  }
+  document.getElementById('timerPresets').innerHTML = PRESETS.map(p =>
+    `<button class="preset-card" data-plabel="${p.label}" data-psec="${p.sec}">
+       <strong>${p.label} (${Math.round(p.sec/60)}m)</strong>
+       <span>${p.note}</span>
+     </button>`).join('');
+  document.querySelectorAll('.preset-card').forEach(b => b.addEventListener('click', () => startTimerPreset(b.dataset.plabel, parseInt(b.dataset.psec,10), true)));
+  document.getElementById('timerStartBtn').addEventListener('click', runTimer);
+  document.getElementById('timerPauseBtn').addEventListener('click', () => { clearInterval(tHandle); tRunning = false; paintTimer(); });
+  document.getElementById('timerResetBtn').addEventListener('click', () => { clearInterval(tHandle); tRunning = false; tRem = tTotal; paintTimer(); });
+  document.getElementById('setCustomBtn').addEventListener('click', () => {
+    const m = Math.max(1, Math.min(120, parseInt(document.getElementById('customMins').value,10) || 5));
+    startTimerPreset('Custom (' + m + ' min)', m * 60, false);
+  });
+  document.getElementById('floatTimer').addEventListener('click', () => switchView('timers'));
+  paintTimer();
+
+  // Sunday Prep
+  function renderPrep() {
+    const groups = [...new Set(DATA.sundayPrep.map(x => x.cat))];
+    document.getElementById('prepChecklist').innerHTML = groups.map(g => `
+      <div class="checklist-group">
+        <h4>${g}</h4>
+        ${DATA.sundayPrep.filter(x => x.cat === g).map(it => {
+          const ck = !!state.prep[it.id];
+          return `<div class="chk-row ${ck ? 'checked' : ''}" data-prep="${it.id}">
+            <span class="chk-box ${ck ? 'checked' : ''}">✓</span>
+            <div><div class="chk-title">${it.title}</div><div class="chk-detail">${it.detail}</div></div>
+          </div>`;
+        }).join('')}
+      </div>`).join('');
+    document.querySelectorAll('[data-prep]').forEach(el => el.addEventListener('click', () => {
+      const id = el.dataset.prep; state.prep[id] = !state.prep[id]; saveState(); renderPrep();
+    }));
+  }
+  document.getElementById('resetPrepBtn').addEventListener('click', () => { state.prep = {}; saveState(); renderPrep(); toast('Prep checklist reset'); });
+
+  // Photo Gallery
+  const galleryItems = [
+    ['Idli & Sambar', DATA.photos.idli, '🥣'],
+    ['Dosa & Sambar', DATA.photos.dosa, '🫓'],
+    ['Oats / Spinach Omelette', DATA.photos.omelette, '🍳'],
+    ['Moong Dal Omelette', DATA.photos.moong_chilla, '🥞'],
+    ['Steamed Sweet Potato', DATA.photos.sweet_potato, '🍠'],
+    ['Sattu Amla Chaas', DATA.photos.chaas, '🥤'],
+    ['Sprouts Bowl', DATA.photos.sprouts, '🥗'],
+    ['Watermelon Cubes', DATA.photos.watermelon, '🍉'],
+    ['Banana Oats Bowl', DATA.photos.oats_bowl, '🥣'],
+    ['PG Rajma Sabzi', DATA.photos.rajma, '🫘'],
+    ['Fresh Amla', DATA.photos.amla, '🍈'],
+    ['Weekend Sardine Mash', DATA.photos.sardines, '🐟']
+  ];
+  document.getElementById('photoGallery').innerHTML = galleryItems.map(([label, url, emo]) => `
+    <figure class="gallery-item">
+      <img src="${url}" alt="${label}" loading="lazy" referrerpolicy="no-referrer"
+           onerror="this.style.display='none';this.nextElementSibling.style.display='grid';" />
+      <div style="display:none;height:140px;place-items:center;font-size:2.4rem;background:var(--primary-soft);">${emo}</div>
+      <figcaption>${label}</figcaption>
+    </figure>`).join('');
+
+  // Grocery Checklist
+  function renderGrocery() {
+    const q = (document.getElementById('grocerySearch').value || '').toLowerCase().trim();
+    const fishBtn = document.getElementById('toggleWeekendFish');
+    fishBtn.classList.toggle('on', state.includeWeekendFish);
+    fishBtn.textContent = (state.includeWeekendFish ? '✓ ' : '+ ') + 'Include Optional Sat/Sun Sardines';
+    const items = DATA.grocery.filter(x => (state.includeWeekendFish || !x.opt) && (!q || x.item.toLowerCase().includes(q) || x.cat.toLowerCase().includes(q)));
+    const done = items.filter(x => state.grocery[x.id]).length;
+    document.getElementById('groceryCount').textContent = `${done} / ${items.length} checked off`;
+    const groups = [...new Set(items.map(x => x.cat))];
+    document.getElementById('groceryList').innerHTML = groups.map(g => `
+      <div class="checklist-group">
+        <h4>${g}</h4>
+        ${items.filter(x => x.cat === g).map(it => {
+          const ck = !!state.grocery[it.id];
+          return `<div class="chk-row ${ck ? 'checked' : ''}" data-groc="${it.id}">
+            <span class="chk-box ${ck ? 'checked' : ''}">✓</span>
+            <div><div class="chk-title">${it.item}</div><div class="chk-detail">${it.qty}</div></div>
+          </div>`;
+        }).join('')}
+      </div>`).join('') || '<p style="color:var(--text-muted);font-size:0.9rem;">No matching items.</p>';
+    document.querySelectorAll('[data-groc]').forEach(el => el.addEventListener('click', () => {
+      const id = el.dataset.groc; state.grocery[id] = !state.grocery[id]; saveState(); renderGrocery();
+    }));
+  }
+  document.getElementById('grocerySearch').addEventListener('input', renderGrocery);
+  document.getElementById('toggleWeekendFish').addEventListener('click', () => {
+    state.includeWeekendFish = !state.includeWeekendFish; saveState(); renderGrocery();
+  });
+  document.getElementById('resetGroceryBtn').addEventListener('click', () => { state.grocery = {}; saveState(); renderGrocery(); toast('Grocery checks reset'); });
+  document.getElementById('copyGroceryBtn').addEventListener('click', () => {
+    const lines = DATA.grocery
+      .filter(x => (state.includeWeekendFish || !x.opt) && !state.grocery[x.id])
+      .map(x => '☐ ' + x.item + ' — ' + x.qty);
+    const txt = 'PG Weekly Grocery List:\n' + (lines.length ? lines.join('\n') : 'All items checked!');
+    navigator.clipboard?.writeText(txt).then(() => toast('Copied unchecked list!')).catch(() => toast('Copy unsupported in this browser'));
+  });
+
+  // Inline SVG Bar Chart (Mon-Fri)
+  function renderChart() {
+    const metric = state.chartMetric || 'calories';
+    const weekdays = DATA.days.filter(d => !d.isWeekend);
+    const vals = weekdays.map(d => {
+      const b = d.hasBoostToggle && state.boosts[d.id] ? d.boostData : { addCalories: 0, addProtein: 0, addFibre: 0 };
+      if (metric === 'calories') return d.calories + b.addCalories;
+      if (metric === 'protein') return d.protein + b.addProtein;
+      return d.fibre + b.addFibre;
+    });
+    const maxV = Math.max(...vals, metric === 'calories' ? 2200 : metric === 'protein' ? 105 : 50);
+    const barColor = metric === 'calories' ? '#D97706' : metric === 'protein' ? '#1F4D3A' : '#0369A1';
+    const unit = metric === 'calories' ? 'kcal' : 'g';
+    const w = 640, h = 230, padB = 34, padT = 26, chartH = h - padB - padT;
+    const bars = weekdays.map((d, i) => {
+      const v = vals[i];
+      const bh = Math.max(8, (v / maxV) * chartH);
+      const x = 60 + i * 112;
+      const y = padT + (chartH - bh);
+      const fill = (d.id === 'wed' && v < (metric === 'calories' ? 1300 : metric === 'protein' ? 60 : 28)) ? '#E11D48' : barColor;
+      return `
+        <rect x="${x}" y="${y}" width="68" height="${bh}" rx="10" fill="${fill}" opacity="0.9"></rect>
+        <text x="${x+34}" y="${y-7}" text-anchor="middle" font-size="12" font-weight="800" fill="currentColor">${v} ${unit}</text>
+        <text x="${x+34}" y="${h-12}" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">${d.short}</text>`;
+    }).join('');
+    document.getElementById('macroChart').innerHTML = `
+      <svg viewBox="0 0 ${w} ${h}" style="width:100%;max-width:680px;height:auto;color:var(--text);">
+        <line x1="36" y1="${padT+chartH}" x2="${w-24}" y2="${padT+chartH}" stroke="var(--border)" stroke-width="2"></line>
+        ${bars}
+      </svg>`;
+  }
+  document.querySelectorAll('.chart-controls .nav-tab').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.chart-controls .nav-tab').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    state.chartMetric = b.dataset.metric;
+    saveState(); renderChart();
+  }));
+
+  // Backup / Reset
+  document.getElementById('exportDataBtn').addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'pg-meal-plan-backup.json';
+    a.click();
+    toast('Exported backup JSON');
+  });
+  document.getElementById('resetAllBtn').addEventListener('click', () => {
+    if (!confirm('Reset all checked meals, water logs, prep, and grocery checks?')) return;
+    localStorage.removeItem(STORE_KEY);
+    state = structuredClone(defaultState);
+    state.selectedDay = todayId;
+    applyTheme(); renderDayStrip(); renderDayContent(); renderPrep(); renderGrocery();
+    toast('All progress reset');
+  });
+
+  // Init
+  renderDayStrip();
+  renderDayContent();
+  renderPrep();
+  renderGrocery();
+})();
+</script>
+</body>
+</html>
