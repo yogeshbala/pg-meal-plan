@@ -10,7 +10,7 @@ jobs:
   send-reminder:
     runs-on: ubuntu-latest
     steps:
-      - name: Send tonight's soaking reminder via ntfy
+      - name: Send tonight's soaking & prep reminder via ntfy
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           SITE_URL: ${{ secrets.SITE_URL }}
@@ -35,8 +35,8 @@ jobs:
               MSG=$(printf '%s\n' \
                 "Tonight's prep (for Wednesday):" \
                 "- Soak 10 g raw almonds in drinking water (covered)" \
-                "- Optional (with fridge): soak 60 g oats + 150 ml milk overnight" \
-                "- Plan tomorrow's boost (e.g., Wed PG chicken or extra sattu)")
+                "- Optional (with fridge): soak 60 g oats + 150 ml PG milk overnight" \
+                "- Plan tomorrow's boost (Wed PG chicken at 6:45 PM or +30 g sattu)")
               ;;
             3)
               TITLE="Soak for Thursday"
@@ -50,22 +50,23 @@ jobs:
               MSG=$(printf '%s\n' \
                 "Tonight's prep (for Friday):" \
                 "- Soak 15 g raw almonds in drinking water (covered)" \
-                "- Check that Fri oat-chana dry mix (35 g oats + 25 g roasted chana) is ready")
+                "- Check Fri oat-chana dry mix (35 g oats + 25 g roasted chana) is ready")
               ;;
             5)
-              TITLE="Friday Night Reset"
+              TITLE="Prep for Saturday"
               MSG=$(printf '%s\n' \
-                "Weekend check:" \
-                "- Wash & dry blender jars" \
-                "- Count remaining eggs, oats, sattu & seeds for Sunday restock" \
-                "- Confirm Sat/Sun fish plan (sardine tins or fresh oily fish outside)")
+                "Friday night prep (for Saturday):" \
+                "- Soak 15 g raw almonds for Sat AM dosa shake" \
+                "- Set out 1 tomato, 1/2 small onion, 2-3 dried red chillies & 2 garlic cloves for DIY steamed chutney" \
+                "- Check 1 x 185 g tin sardines in brine (or 2 extra eggs), 1 carrot & 15 g white sesame powder")
               ;;
             6)
-              TITLE="Sunday Prep Preview"
+              TITLE="Prep for Sunday"
               MSG=$(printf '%s\n' \
-                "Saturday night check:" \
-                "- Plan 15-20 min midday sunlight tomorrow (Vit D)" \
-                "- Ready jars for tomorrow's 20-min dry blender batch")
+                "Saturday night prep (for Sunday):" \
+                "- Soak 15 g raw almonds for Sun AM oats-milk shake" \
+                "- Confirm Sun 40 g rolled oats, 1 white guava, 120 g sweet potato & PG chicken lunch" \
+                "- Ready dry jars for tomorrow's 20-min dry blender batch & plan 15-20 min midday sun")
               ;;
             7)
               TITLE="Soak for Monday"
@@ -73,7 +74,7 @@ jobs:
                 "Sunday night prep (for Monday):" \
                 "- Soak 15 g raw almonds in drinking water (covered)" \
                 "- Set out 2 eggs, 25 g pumpkin seeds, 1 banana & clean blender jar" \
-                "- Confirm dry batch is done (flax, sesame, 25 g Mon oats, Fri oat-chana mix)")
+                "- Confirm dry batch is done (flax, sesame, 25 g Mon oats, Fri oat-chana mix) + 7-day pouches")
               ;;
           esac
 
